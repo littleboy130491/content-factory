@@ -13,6 +13,8 @@ Berlaku untuk **semua** proyek video. Isinya hasil sulingan dari eksperimen nyat
 | [07-infrastruktur-dan-orkestrasi.md](07-infrastruktur-dan-orkestrasi.md) | Saat memilih Comfy Cloud vs GPU sewaan vs API langsung |
 | [08-comfy-cloud.md](08-comfy-cloud.md) | Saat bekerja lewat Comfy Cloud MCP |
 | [09-pasca-produksi.md](09-pasca-produksi.md) | Saat trim, rough cut, upscale, grain, export |
+| [10-bahasa-visual-live-action.md](10-bahasa-visual-live-action.md) | Saat menulis shot list, previz, atau mengedit iklan dan video live-action |
+| [11-alur-previz-ke-omni.md](11-alur-previz-ke-omni.md) | **Alur utama video live-action baru:** previz three.js → keyframe → Omni di Google Flow |
 
 ## Cara menambah pengetahuan
 1. Tulis temuan dulu di log proyek (`project/<nama>/log-keputusan.md`).

@@ -1,0 +1,7 @@
+# lokal saja: musik dan bunyi berlisensi (sumber di LISENSI.md), hasil render, dan kandidat yang tidak dipakai
+edit/musik/*.mp3
+edit/bunyi/*.mp3
+edit/audio.wav
+previz/frames/
+refs/kandidat/
+refs/keyframe-360/

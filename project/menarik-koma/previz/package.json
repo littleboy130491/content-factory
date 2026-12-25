@@ -1,0 +1,3 @@
+{ "name": "menarik-koma-previz", "private": true, "type": "module",
+  "scripts": { "draft": "node render.mjs --draft", "render": "node render.mjs" },
+  "dependencies": { "three": "0.170.0", "puppeteer-core": "23.11.1" } }

@@ -1,0 +1,26 @@
+# Omni live-action. Hapus baris yang tidak dipakai. Baris # jangan ikut disalin.
+# LOOK dan CHARACTER disalin kata per kata dari kartu di refs/, sama di semua shot.
+
+# 1. Peran input
+The first image is the opening frame: keep its composition, room and lighting.
+The person is the one shown in the reference images: same face, hair and clothes throughout.
+# hanya kalau memakai previz sebagai video referensi:
+Turn this into realistic footage, using the grey 3D video only as a guide for camera movement, positions and timing. Do not show the grey 3D models in the final video.
+
+# 2. Kamera (satu gerak)
+{SHOT SIZE}, {LENS}mm lens, {HEIGHT}. {locked off on a tripod | slow push in that settles | camera walks backward at his pace}.
+
+# 3. Aksi (satu, dengan waktu)
+{He looks at the screen. After 1 second his eyes narrow slightly. He does not move otherwise.}
+
+# 4. Yang tetap
+{The mug, laptop and chair stay exactly where they are.} One continuous shot, no cuts. Real-time speed.
+
+# 5. CHARACTER
+{Indonesian man, early 30s, light brown skin with visible pores and slight unevenness, a little oil on the forehead, short black hair with a few loose strands, light-blue cotton shirt with rolled, creased sleeves.}
+
+# 6. LOOK (contoh kantor siang, sesuaikan per proyek)
+{Shot on a Sony FX3, 35mm f/2.8, neutral Rec.709, slightly lifted blacks, ordinary saturation. Soft daylight from the window on the left is the only strong source; the right side of the room falls into shadow. Natural motion blur. Background softly out of focus. A tidy but used office: charger cable, half-full glass, scuffed laminate desk.}
+
+# 7. Suara
+{No dialogue, no music. Quiet room tone.}

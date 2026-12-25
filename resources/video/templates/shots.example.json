@@ -1,0 +1,31 @@
+{
+  "project": "nama-tema",
+  "fps": 24,
+  "aspect": "16:9",
+  "location": { "name": "kantor kecil", "size_m": [6, 5, 2.8], "key_light": "jendela kiri, siang" },
+  "characters": { "klien": { "color": "#4a7fb5", "height_m": 1.7, "card": "refs/klien.md" } },
+  "setups": {
+    "A": { "desc": "wide seluruh ruangan", "lens_mm": 24, "pos": [2.6, 1.5, 2.2], "look_at": [0, 1.0, 0] },
+    "B": { "desc": "medium klien dari depan", "lens_mm": 50, "pos": [0.4, 1.25, 1.9], "look_at": [0, 1.2, 0] }
+  },
+  "shots": [
+    {
+      "id": "01", "setup": "A", "start": 0.0, "duration": 3.0,
+      "action": "Klien duduk membaca. Ia berhenti dan menoleh ke laptop.",
+      "why": "Memperkenalkan ruangan dan apa yang menarik perhatiannya",
+      "camera": { "move": "locked" },
+      "sound": "room tone, satu klik mouse",
+      "cut": "saat kepala mulai menoleh",
+      "omni": { "route": "keyframe", "generate_s": 4 }
+    },
+    {
+      "id": "02", "setup": "B", "start": 3.0, "duration": 1.2,
+      "action": "Alisnya turun sedikit.",
+      "why": "Penonton tahu ada yang janggal sebelum melihat layarnya",
+      "camera": { "move": "push_in", "to_pos": [0.3, 1.22, 1.2], "ease": "out" },
+      "sound": "room tone berhenti",
+      "cut": "setelah kamera berhenti",
+      "omni": { "route": "keyframe+previz", "generate_s": 3 }
+    }
+  ]
+}

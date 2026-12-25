@@ -2,6 +2,8 @@
 
 Instruksi untuk AI agent mana pun (Claude, Codex, Gemini, dll.) yang bekerja di folder `resources/video/`. Baca sampai habis sebelum memulai. Aturan bahasa dan selera penulis di `CLAUDE.md` root repo tetap berlaku.
 
+> **Video live-action baru (sejak Des 2026):** ikuti [knowledge/11](knowledge/11-alur-previz-ke-omni.md) dan [knowledge/10](knowledge/10-bahasa-visual-live-action.md). Kalau ada yang berbeda dengan §3, §4, atau §6 di bawah (urutan kerja, negative prompt, pilihan model), `knowledge/11` yang dipakai. Referensi video ada di [references/](references/README.md).
+
 ## 1. Apa folder ini
 Basis pengetahuan dan alat untuk membuat **film pendek dengan AI** (gambar → video → edit) bagi imajiner.id dan kliennya. Isinya dipisah menjadi:
 

@@ -15,7 +15,10 @@ resources/video/
 │   ├── 06-biaya.md
 │   ├── 07-infrastruktur-dan-orkestrasi.md
 │   ├── 08-comfy-cloud.md
-│   └── 09-pasca-produksi.md
+│   ├── 09-pasca-produksi.md
+│   ├── 10-bahasa-visual-live-action.md
+│   └── 11-alur-previz-ke-omni.md   ← alur utama video live-action
+├── references/          video acuan dan analisisnya (videonya lokal saja)
 ├── diary/               catatan eksperimen & refleksi per proyek
 ├── templates/           bible, README proyek, entri diary, prompt
 ├── scripts/             h3_build, kling_batch, roughcut, contact_sheet, crop_to_vertical

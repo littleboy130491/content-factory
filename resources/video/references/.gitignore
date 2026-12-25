@@ -1,0 +1,4 @@
+# Video, frame, dan transkrip milik kreator lain: simpan lokal, jangan ikut ke GitHub.
+*.mp4
+*.jpg
+transkrip.txt
