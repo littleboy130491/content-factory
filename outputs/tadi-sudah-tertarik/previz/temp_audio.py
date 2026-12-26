@@ -24,11 +24,13 @@ def notification(t):
  place(t,.037*np.sin(2*np.pi*1190*u)*env)
 def scroll(t,d=.22,amp=.026):
  u=np.arange(int(d*SR))/SR;env=np.sin(np.pi*u/d)**2;place(t,amp*smoothed_noise(len(u),10)*env)
-thud(3.05);tap(3.31,.043);notification(4.75)
-tap(9.02,.048,lo=155);tap(9.7);tap(15.77,.082)
-for t in [17.1,17.45,18.35,19.42,19.67,21.00,21.4]:scroll(t)
-tap(23.07,.076);tap(24.45,.035);tap(25.02,.043);tap(25.62,.027);tap(28.15,.019)
-p=Path(__file__).resolve().parent/'render'/'temp-foley.wav'
+thud(2.2);tap(2.46,.043);notification(2.64)
+tap(5.26,.048,lo=155);tap(5.8);tap(9.4);
+for t in [9.69,9.81,9.93,10.05,10.17,10.29,10.41,10.53,13.35,13.48,13.61,13.74,13.87,14.00,14.13,14.26]:tap(t,.044,.04,160)
+tap(14.43,.065);tap(15.52,.082)
+for t in [16.55,16.9,17.65,18.65,19.0,19.85]:scroll(t)
+tap(20.96,.076);tap(21.92,.070);tap(22.82,.075);tap(24.45,.035);tap(25.02,.043);tap(25.62,.027);tap(28.15,.019)
+p=Path(__file__).resolve().parent/'render'/'temp-foley-v2.wav'
 with wave.open(str(p),'wb') as f:
  f.setnchannels(1);f.setsampwidth(2);f.setframerate(SR);f.writeframes(np.int16(np.clip(y,-1,1)*32767).tobytes())
 print(p)

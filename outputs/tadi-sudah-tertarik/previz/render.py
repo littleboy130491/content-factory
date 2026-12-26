@@ -34,11 +34,11 @@ with sync_playwright() as pw:
     def frame(t,closing=True):
         return base64.b64decode(page.evaluate('([t,c])=>window.getFrame(t,c)',[t,closing]))
     if args.test:
-        for t in [0.7,3.6,5.5,7,9.1,12.4,15.3,16.1,18.8,21.1,23.25,25.9,28.9]:
-            (OUT/f'test-{t:04.1f}.jpg').write_bytes(frame(t))
+        for t in [0.7,3.6,5.5,7.3,9.2,10.8,12.6,13.9,14.9,15.9,17.3,19.3,20.3,21.3,22.30,23.35,25.9,28.9]:
+            (OUT/f'v2-test-{t:04.1f}.jpg').write_bytes(frame(t))
         print('Test frames ready',flush=True)
     else:
-        proc=subprocess.Popen(['ffmpeg','-hide_banner','-loglevel','error','-y','-f','image2pipe','-vcodec','mjpeg','-r',str(FPS),'-i','-','-an','-c:v','libx264','-preset','fast','-crf','18','-pix_fmt','yuv420p','-movflags','+faststart',str(OUT/'animatic-silent.mp4')],stdin=subprocess.PIPE)
+        proc=subprocess.Popen(['ffmpeg','-hide_banner','-loglevel','error','-y','-f','image2pipe','-vcodec','mjpeg','-r',str(FPS),'-i','-','-an','-c:v','libx264','-preset','fast','-crf','18','-pix_fmt','yuv420p','-movflags','+faststart',str(OUT/'animatic-v2-silent.mp4')],stdin=subprocess.PIPE)
         for i in range(30*FPS):
             data=frame(i/FPS)
             proc.stdin.write(data)

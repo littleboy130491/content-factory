@@ -94,26 +94,69 @@ function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
 function round(x,y,w,h,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
 function pointer(x,y){ctx.save();ctx.translate(x,y);ctx.fillStyle='#111';ctx.strokeStyle='#fff';ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,31);ctx.lineTo(8,22);ctx.lineTo(15,36);ctx.lineTo(21,33);ctx.lineTo(14,20);ctx.lineTo(29,20);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore()}
 function browserChrome(mode){
- rect(0,0,1280,720,'#f7f8fa');rect(0,0,1280,48,'#d9e0e9');round(12,6,320,44,10,'#ffffff');text('✉   Email kantor',33,34,'22px Arial','#253447');if(mode==='web'){round(328,6,490,44,10,'#fff');text('FurniSolusi - Your Trusted Partner',347,34,'20px Arial','#253447');text('×',785,34,'22px Arial','#253447')}
- rect(0,48,1280,42,'#fff');text('‹   ›   ↻',18,77,'24px Arial','#53647b');round(132,53,1120,32,10,'#eef1f5');text(mode==='web'?'furnisolusi.example':'mail.example/inbox',154,76,'18px Arial','#53647b');
+ const search=mode==='search', web=mode==='web', second=search||web;
+ rect(0,0,1280,720,'#f7f8fa');rect(0,0,1280,48,'#d9e0e9');
+ round(12,6,320,44,10,second?'#e5eaf1':'#fff');text('✉   Email kantor',33,34,'22px Arial','#253447');
+ if(second){round(332,6,488,44,10,'#fff');text(search?'Google – Pencarian':'FurniSolusi – Your Trusted Partner',350,34,'20px Arial','#253447');text('×',782,34,'24px Arial','#253447')}
+ text('+',second?840:354,34,'24px Arial','#53647b');
+ rect(0,48,1280,42,'#fff');text('‹   ›   ↻',18,77,'24px Arial','#53647b');round(132,53,1120,32,10,'#eef1f5');text(web?'furnisolusi.example':search?'google.com/search':'mail.example/inbox',154,76,'18px Arial','#53647b');
 }
+function trash(x,y,color='#435366'){ctx.save();ctx.strokeStyle=color;ctx.lineWidth=3;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+25,y);ctx.moveTo(x+7,y);ctx.lineTo(x+7,y-5);ctx.lineTo(x+18,y-5);ctx.lineTo(x+18,y);ctx.moveTo(x+4,y+3);ctx.lineTo(x+6,y+25);ctx.lineTo(x+19,y+25);ctx.lineTo(x+21,y+3);ctx.moveTo(x+11,y+7);ctx.lineTo(x+11,y+20);ctx.moveTo(x+15,y+7);ctx.lineTo(x+15,y+20);ctx.stroke();ctx.restore()}
+function clickRing(x,y,t,start){let amt=cl((t-start)/.22);if(t>=start&&amt<1){ctx.save();ctx.strokeStyle='rgba(45,90,150,'+(.40*(1-amt))+')';ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y,8+23*amt,0,Math.PI*2);ctx.stroke();ctx.restore()}}
 function mail(mode,t){
- browserChrome(mode==='web'?'web':'mail');
+ browserChrome(mode);
  if(mode==='web'){
-   const a=16.8,b=20.45;let p=cl((t-a)/(b-a));let scroll=0;const max=website.height-630;scroll=560*ramp(t,16.9,17.7)+385*ramp(t,18.1,18.8)+480*ramp(t,19.1,19.85);if(t>20.5)scroll=1425+120*ramp(t,20.7,21.7);scroll=cl(scroll,0,max);
+   const max=website.height-630;
+   let scroll=535*ramp(t,16.35,17.10)+410*ramp(t,17.45,18.03)+480*ramp(t,18.45,19.06);
+   if(t>19.6)scroll=1425+115*ramp(t,19.72,20.25);scroll=cl(scroll,0,max);
    ctx.drawImage(website,0,scroll,website.width,630,0,90,1280,630);
-   if(t>22.2){pointer(mix(1100,787,ramp(t,22.2,22.9)),mix(560,18,ramp(t,22.2,22.9)));} else pointer(1132,590);
+   if(t>20.25){pointer(mix(1100,787,ramp(t,20.25,20.98)),mix(560,18,ramp(t,20.25,20.98)));clickRing(787,18,t,20.96)}else pointer(1132,590);
+ }else if(mode==='search'){
+   rect(0,90,1280,630,'#fff');
+   if(t<14.43){
+    const letters='Google',colors=['#4285f4','#ea4335','#fbbc05','#4285f4','#34a853','#ea4335'];let x=470;for(let i=0;i<letters.length;i++){text(letters[i],x,252,'bold 70px Arial',colors[i]);ctx.font='bold 70px Arial';x+=ctx.measureText(letters[i]).width}
+    round(280,292,720,64,30,'#edf1f5');round(282,294,716,60,28,'#fff');text('⌕',309,334,'30px Arial','#53647b');
+    let q='FurniSolusi'.slice(0,Math.floor(cl((t-13.27)/.90)*11.99));text(q+(Math.floor(t*4)%2?'|':''),355,334,'30px Arial','#17283d');round(514,385,249,45,8,'#f2f5f8');text('Google Search',639,415,'21px Arial','#344458','center');pointer(970,322);
+   }else{
+    text('Google',32,153,'bold 42px Arial','#4285f4');round(226,113,760,57,28,'#eef1f5');round(228,115,756,53,26,'#fff');text('FurniSolusi',254,150,'27px Arial','#253447');text('⌕',944,149,'28px Arial','#4774b3');
+    text('Semua     Gambar     Berita     Lainnya',230,207,'23px Arial','#5d6b80');rect(0,223,1280,1,'#e0e4eb');
+    text('FurniSolusi',241,275,'20px Arial','#42516b');text('furnisolusi.example',241,304,'18px Arial','#6c7886');
+    text('PT FurniSolusi Mitra Sejahtera',241,355,'bold 32px Arial','#1a0dab');text('Supplier furnitur kantor dan interior.',241,393,'25px Arial','#49515d');text('Your Trusted Solution Partner.',241,427,'23px Arial','#5b6472');
+    pointer(mix(970,560,ramp(t,14.62,15.5)),mix(148,340,ramp(t,14.62,15.5)));clickRing(560,340,t,15.52);
+   }
  } else {
- rect(0,90,240,630,'#eef2f8');text('Mail',24,137,'bold 31px Arial','#3c5370');round(18,159,200,60,12,'#dce9fc');text('+  Tulis email',37,198,'bold 23px Arial','#314963');round(10,246,218,47,7,'#d3e1f6');text('Kotak masuk   1',27,278,'bold 21px Arial');text('Terkirim',29,330,'22px Arial','#6a7789');text('Draf',29,380,'22px Arial','#6a7789');
- rect(240,90,1040,630,'#fff');rect(240,90,1040,67,'#f5f7f9');round(264,105,620,40,9,'#e6ebf2');text('Cari email',286,133,'21px Arial','#728098');
- if(mode==='email'){
- text('‹',273,197,'bold 30px Arial','#516a89');text('Furnitur kantor siap dalam 7 hari',325,199,'bold 32px Arial','#22344c');ballEmail();text('FurniSolusi',348,250,'bold 24px Arial');text('sales@furnisolusi.example   •   kepada saya',348,278,'17px Arial','#6d7c8c');
- text('Meja, kursi, dan kabinet ready stock.',304,352,'bold 27px Arial');text('Kirim dan pasang maksimal 7 hari kerja.',304,403,'27px Arial');text('Gratis rekomendasi layout kantor.',304,454,'27px Arial');
- round(304,494,438,67,7,'#214e88');text('Lihat produk & proyek kami  →',523,535,'bold 25px Arial','#fff','center');
- pointer(mix(1060,627,ramp(t,12.4,14.25)),mix(354,525,ramp(t,12.4,14.25)));
+ rect(0,90,225,630,'#eef2f8');text('Mail',24,137,'bold 31px Arial','#3c5370');round(18,159,190,60,12,'#dce9fc');text('+  Tulis email',37,198,'bold 23px Arial','#314963');round(10,246,205,47,7,'#d3e1f6');text(mode==='deleted'?'Kotak masuk':'Kotak masuk   1',27,278,'bold 21px Arial');text('Terkirim',29,330,'22px Arial','#6a7789');text('Draf'+((mode==='reply'&&t>=10.5)||(mode==='emailback'&&t<22.05)?'  1':''),29,380,'22px Arial','#6a7789');text('Sampah',29,428,'22px Arial','#6a7789');
+ rect(225,90,1055,630,'#fff');rect(225,90,1055,67,'#f5f7f9');round(264,105,620,40,9,'#e6ebf2');text('Cari email',286,133,'21px Arial','#728098');
+ if(mode==='email'||mode==='reply'||mode==='emailback'){
+ const draft=mode==='reply'||(mode==='emailback'&&t<22.05);
+ text('‹',268,194,'bold 30px Arial','#516a89');text('20 set workstation siap kirim',312,197,'bold 33px Arial','#22344c');
+ trash(1180,173);text('Hapus',1147,223,'18px Arial','#435366');
+ ballEmail();text('FurniSolusi',348,250,'bold 25px Arial');text('sales@furnisolusi.example  •  kepada saya',348,277,'17px Arial','#6d7c8c');
+ text('Halo Pak, kami ada 20 set meja workstation',292,335,'26px Arial','#23364b');
+ text('dan kursi ready stock.',292,371,'26px Arial','#23364b');
+ text('Gratis pengiriman dan pemasangan untuk',292,419,'26px Arial','#23364b');text('pemesanan minggu ini.',292,453,'26px Arial','#23364b');
+ text('Jika Bapak tertarik, silakan balas email ini.',292,499,'26px Arial','#23364b');
+ if(draft){
+   round(278,521,980,185,11,'#e2e7ee');round(282,525,972,177,9,'#fff');text('↩  FurniSolusi',305,561,'21px Arial','#637288');
+   const typed=mode==='emailback'?'Menarik,':'Menarik,'.slice(0,Math.floor(cl((t-9.62)/.84)*8.99));
+   text(typed+(mode==='reply'&&t<10.65&&Math.floor(t*5)%2?'|':''),305,614,'bold 33px Arial','#24344b');
+   round(301,641,120,47,10,'#2459a7');text('Kirim',361,672,'bold 23px Arial','#fff','center');trash(1194,655);text('Buang',1127,681,'18px Arial','#435366');
+ }else{
+   round(290,530,162,54,10,'#e5edf8');text('↩  Balas',370,564,'bold 24px Arial','#244d80','center');
+ }
+ if(mode==='email'){pointer(mix(1050,344,ramp(t,8.2,9.43)),mix(370,550,ramp(t,8.2,9.43)));clickRing(344,550,t,9.38)}
+ if(mode==='reply'){pointer(t<10.55?335:mix(335,354,ramp(t,11.15,12.0)),t<10.55?600:mix(600,26,ramp(t,11.15,12.0)))}
+ if(mode==='emailback'){
+   if(t<22.05){pointer(mix(1015,1205,ramp(t,21.46,21.92)),mix(552,672,ramp(t,21.46,21.92)));clickRing(1205,672,t,21.92)}
+   else{pointer(mix(1205,1192,ramp(t,22.15,22.83)),mix(672,191,ramp(t,22.15,22.83)));clickRing(1192,191,t,22.82)}
+ }
  }else {
- text('Kotak masuk',270,196,'bold 30px Arial','#263644');let names=['FurniSolusi','Tim Operasional','Admin Kantor','Tim Purchasing','Rapat Mingguan'],subjects=['Furnitur kantor siap dalam 7 hari','Agenda Senin','Kelengkapan dokumen','Rekap pengadaan bulan ini','Undangan rapat minggu depan'];for(let i=0;i<5;i++){const y=216+i*74;rect(252,y,1015,69,i===0?'#e9f1ff':'#f5f7fb');rect(252,y+69,1015,1,'#d3dae3');text(i===0?'●':'○',272,y+43,'21px Arial',i===0?'#315e9c':'#8d98a7');text(names[i],306,y+42,i===0?'bold 24px Arial':'21px Arial');text(subjects[i],535,y+42,i===0?'bold 24px Arial':'21px Arial');text(i===0?'Baru saja':'Kemarin',1240,y+42,'18px Arial','#6a7686','right')}
- pointer(t<6.1?1080:mix(1090,743,ramp(t,6.2,7.8)),t<6.1?490:mix(500,255,ramp(t,6.2,7.8)));
+ text('Kotak masuk',270,196,'bold 30px Arial','#263644');
+ let names=['FurniSolusi','Tim Operasional','Admin Kantor','Tim Purchasing','Rapat Mingguan'],subjects=['20 set workstation siap kirim','Agenda Senin','Kelengkapan dokumen','Rekap pengadaan bulan ini','Undangan rapat minggu depan'];
+ if(mode==='deleted'){names=names.slice(1);subjects=subjects.slice(1)}
+ for(let i=0;i<names.length;i++){const y=216+i*74;const isNew=i===0&&mode!=='deleted';rect(252,y,1015,69,isNew?'#e9f1ff':'#f5f7fb');rect(252,y+69,1015,1,'#d3dae3');text(isNew?'●':'○',272,y+43,'21px Arial',isNew?'#315e9c':'#8d98a7');text(names[i],306,y+42,isNew?'bold 24px Arial':'21px Arial');text(subjects[i],535,y+42,isNew?'bold 24px Arial':'21px Arial');text(isNew?'Baru saja':'Kemarin',1240,y+42,'18px Arial','#6a7686','right')}
+ if(mode==='deleted'){round(253,640,658,64,8,'#343b47');text('Percakapan dipindahkan ke Sampah.',278,680,'bold 24px Arial','#fff');text('Urungkan',804,680,'bold 23px Arial','#a5c8fb','center');pointer(1192,192)}
+ else pointer(mix(1090,743,ramp(t,3.7,4.7)),mix(500,255,ramp(t,3.7,4.7)));
  }
  }
  texture.needsUpdate=true;
@@ -121,31 +164,31 @@ function mail(mode,t){
 function ballEmail(){ctx.fillStyle='#385e89';ctx.beginPath();ctx.arc(300,253,25,0,Math.PI*2);ctx.fill();text('F',300,262,'bold 24px Arial','#fff','center')}
 function update(t){
  const re=t>=23.5,bookX=.27,bookZ=.23;
- const fall=ramp(t,2.6,3.35),roll=ramp(t,0,.1);
- const glance=ramp(t,4.75,5.55),lean=ramp(t,8.25,9.65),dis=ramp(t,20.65,22.65),back=ramp(t,23.5,24.7);
+ const fall=ramp(t,1.9,2.48),roll=ramp(t,0,.1);
+ const glance=ramp(t,2.65,3.38),lean=ramp(t,4.8,5.8),dis=ramp(t,19.65,20.95),back=ramp(t,23.8,24.7);
  let shift=-.055*lean+.09*back,hy=1.470-.035*lean+.023*back,bodyZ=.733+shift;
  torso.position.set(.01,1.08,bodyZ);torso.rotation.x=-.10*lean+.12*back;neck.position.set(.01,1.34,bodyZ-.015);collar.position.set(.01,1.31,bodyZ-.015);head.position.set(.01,hy,bodyZ-.035);head.rotation.y=mix(-.28,.47,glance)+.10*lean-.17*dis-.60*back;head.rotation.x=-.25-.12*glance-.06*lean+.18*back+.02*Math.sin(t*1.8);
- const smile=(1-fall)*.4+Math.sin(t*1.4)*.03,interest=ramp(t,14.6,15.6)*(1-ramp(t,20.5,21.2));
+ const smile=(1-fall)*.4+Math.sin(t*1.4)*.03,interest=ramp(t,9.5,11.8)*(1-ramp(t,19.6,20.7));
  brows(interest,dis);
  const bnk=Math.max(0,1-Math.abs((t%5.8)-4.2)*16);eyeL.scale.y=.008*(1-.9*bnk);eyeR.scale.y=.008*(1-.9*bnk);
  mouth.scale.x=.028+.004*interest-.012*dis;mouth.rotation.z=.04*smile;
  // Book spin, lose balance and settle. One notebook remains in the same spatial position.
- if(t<3.35){book.position.set(bookX+.025*fall,1.002-.224*fall,bookZ-.07*fall);book.rotation.set(.045*Math.sin(t*7)+.45*Math.sin(Math.PI*fall),t*5.0,.045*Math.cos(t*7)+.26*Math.sin(Math.PI*fall))}
+ if(t<2.48){book.position.set(bookX+.025*fall,1.002-.224*fall,bookZ-.07*fall);book.rotation.set(.045*Math.sin(t*7)+.45*Math.sin(Math.PI*fall),t*5.0,.045*Math.cos(t*7)+.26*Math.sin(Math.PI*fall))}
  else if(t<24.6){book.position.set(bookX+.025,.775,bookZ-.07);book.rotation.set(0,1.6,0)}
  else {const lift=ramp(t,24.6,25.55);book.position.set(bookX+.025*(1-lift),mix(.775,1.002,lift),mix(bookZ-.07,bookZ,lift));book.rotation.set(.05*Math.sin(t*7)*lift,mix(1.6,(t-25.55)*5.0+1.6,lift),.05*Math.cos(t*6)*lift)}
- if(t>=8.1&&t<9.05){const a=ramp(t,8.1,9.05);pen.position.set(mix(bookX,bookX+.020,a),mix(.902,.802,a),mix(bookZ,bookZ-.04,a));pen.rotation.z=Math.PI/2*a}
- else if(t>=9.05&&t<24.4){pen.position.set(bookX+.02,.802,bookZ-.04);pen.rotation.z=Math.PI/2}
+ if(t>=4.8&&t<5.35){const a=ramp(t,4.8,5.35);pen.position.set(mix(bookX,bookX+.020,a),mix(.902,.802,a),mix(bookZ,bookZ-.04,a));pen.rotation.z=Math.PI/2*a}
+ else if(t>=5.35&&t<24.4){pen.position.set(bookX+.02,.802,bookZ-.04);pen.rotation.z=Math.PI/2}
  else if(t>=24.4){let a=ramp(t,24.4,25.6);pen.position.set(mix(bookX+.02,bookX,a),mix(.802,.902,a),mix(bookZ-.04,bookZ,a));pen.rotation.z=Math.PI/2*(1-a)}
  else{pen.position.set(bookX,.902,bookZ);pen.rotation.z=0;}
  const shL=V(-.194,1.225,bodyZ),shR=V(.201,1.225,bodyZ);
- const ldesk=V(-.23,.851,.34),track=V(LX,.83,.15),lc=ramp(t,8.1,9.6)*(1-ramp(t,23.5,24.5));
- const lW=interp(ldesk,track,lc);let click=(Math.exp(-Math.pow((t-9.7)/.11,2))+Math.exp(-Math.pow((t-15.77)/.09,2))+Math.exp(-Math.pow((t-23.08)/.09,2)));lW.y-=.023*click;
+ const ldesk=V(-.23,.851,.34),track=V(LX,.83,.15),lc=ramp(t,4.8,5.8)*(1-ramp(t,23.8,24.5));
+ const lW=interp(ldesk,track,lc);let click=[5.8,9.40,13.15,15.52,20.96,21.92,22.82].reduce((sum,e)=>sum+Math.exp(-Math.pow((t-e)/.09,2)),0);lW.y-=.023*click;
  // At the payoff the free hand reaches and lifts the notebook, then releases it.
  const reach=ramp(t,24.2,24.8)*(1-ramp(t,25.45,25.85));
  if(reach>0)lW.lerp(book.position.clone().add(V(-.085,-.015,.014)),reach);
  const lE=V(-.24+.22*reach,.91+.06*reach,bodyZ-.08-.10*reach);poseArm(left,shL,lE,lW,-1);
- const rHold=V(bookX,.868,bookZ+.016),rDesk=V(.27,.812,.32);let place=ramp(t,8.1,9.25)*(1-ramp(t,24.1,25.0));const rW=interp(rHold,rDesk,place);if(t>24.4&&t<25.4)rW.y+=.08*Math.sin(Math.PI*cl((t-24.4)/1));const rE=V(.33,.93,bodyZ-.04);poseArm(right,shR,rE,rW,1);
- const mode=t>=10&&t<16?'email':t>=16&&t<23.05?'web':'inbox';
+ const rHold=V(bookX,.868,bookZ+.016),rDesk=V(.27,.812,.32);let place=ramp(t,4.8,5.35)*(1-ramp(t,24.1,25.0));const rW=interp(rHold,rDesk,place);if(t>24.4&&t<25.4)rW.y+=.08*Math.sin(Math.PI*cl((t-24.4)/1));const rE=V(.33,.93,bodyZ-.04);poseArm(right,shR,rE,rW,1);
+ const mode=t<6?'inbox':t<9.42?'email':t<13.2?'reply':t<15.7?'search':t<21.1?'web':t<22.96?'emailback':'deleted';
  mail(mode,t);
 }
 function brows(interest,dis){browL.position.y=.047+.012*interest-.007*dis;browR.position.y=.047+.012*interest-.007*dis;browL.rotation.z=.13*dis;browR.rotation.z=-.13*dis}
@@ -153,11 +196,11 @@ const shots=await fetch('./shots.json').then(x=>x.json());
 function cam(t,idx){
  // 36 mm horizontal full-frame conversion. Camera position and framing repeat by setup.
  let p,f,lens;
- if(idx===0||idx===7){p=V(1.70,1.46,-1.90);f=V(.04,1.09,.32);lens=40}
- if(idx===1||idx===3||idx===5){p=V(LX,SY,SZ+.83);f=V(LX,SY,SZ+.015);lens=47}
+ if(idx===0||idx===9){p=V(1.70,1.46,-1.90);f=V(.04,1.09,.32);lens=40}
+ if(idx===1||idx===3||idx===5||idx===6||idx===8){p=V(LX,SY,SZ+.83);f=V(LX,SY,SZ+.015);lens=47}
  if(idx===2){p=V(1.36,1.42,-1.63);f=V(.01,1.09,.32);lens=50}
- if(idx===4){p=V(-.32,1.52,-.69);f=V(.012,1.465-.035,.68);lens=85;p.lerp(V(-.29,1.51,-.58),.22*ramp(t,14.5,16))}
- if(idx===6){p=V(.95,1.54,.97);f=V(-.27,1.14,-.04);lens=39}
+ if(idx===4){p=V(-.32,1.52,-.69);f=V(.012,1.465-.035,.68);lens=85;p.lerp(V(-.29,1.51,-.58),.22*ramp(t,12.1,13.2))}
+ if(idx===7){p=V(.95,1.54,.97);f=V(-.27,1.14,-.04);lens=39}
  camera.position.copy(p);camera.lookAt(f);camera.fov=THREE.MathUtils.radToDeg(2*Math.atan((36*H/W)/(2*lens)));camera.updateProjectionMatrix();
 }
 let current=0;
