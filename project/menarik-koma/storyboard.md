@@ -29,12 +29,12 @@ Balasan email berhenti di satu kata dan satu koma: "menarik,". Kursor berkedip m
 
 | # | Waktu | Setup | Visual / aksi | Audio |
 |---|---|---|---|---|
-| 1 | 0:00,0–0:03,0 | C | Ia duduk santai, mug di meja dan tangannya di gagang. Notifikasi masuk, matanya pindah ke layar. Teks: **POV: dapat cold email yang penawarannya pas banget.** | Suasana kantor, bunyi notifikasi |
-| 2 | 0:03,0–0:05,5 | F | Email penawaran. Subjek dan dua baris pertama terbaca. | Klik |
-| 3 | 0:05,5–0:07,7 | B | Alisnya naik, senyum kecil muncul. Badannya maju sedikit. | Suasana kantor |
-| 4 | 0:07,7–0:09,2 | E2, dari samping setinggi meja | Mengetik cepat. | Ketikan cepat |
-| 5 | 0:09,2–0:11,4 | F | Kolom balasan: **menarik,** lalu kursor berkedip dua kali. | Ketikan berhenti mendadak |
-| 6 | 0:11,4–0:14,4 | B | Ditahan. Senyumnya turun pelan, matanya naik ke nama pengirim. | Hanya suara ruangan |
+| 1 | 0:00,0–0:03,5 | C | Ia bekerja tenang di laptop, tangan di gagang mug. Tanpa teks. Notifikasi masuk di 1,4 dtk, matanya pindah ke layar. | Musik mengalun sejak awal, notifikasi |
+| 2 | 0:03,5–0:06,5 | F | Email penawaran: perkenalan, jasa, satu kalimat kunci yang ditebalkan, dan ajakan membalas. | Klik |
+| 3 | 0:06,5–0:08,7 | B | Alisnya naik, matanya membaca. Penasaran, tanpa senyum. | Musik |
+| 4 | 0:08,7–0:10,2 | E2, dari samping setinggi meja | Mengetik cepat. | Ketikan cepat |
+| 5 | 0:10,2–0:12,4 | F | Kolom balasan: **menarik,** lalu kursor berkedip dua kali. | Ketikan berhenti mendadak |
+| 6 | 0:12,4–0:14,4 | B | Ditahan. Wajahnya tenang, matanya berhenti di nama pengirim. | Hanya suara ruangan |
 | 7 | 0:14,4–0:15,4 | F | Tanda tangan email: Nirmala Tata Ruang. | Sunyi |
 | 8 | 0:15,4–0:16,4 | E2, dari samping | Jari menekan pintasan tab baru, lalu mengetik. | Ketikan lebih pelan |
 | 9 | 0:16,4–0:18,9 | F | "nirmala tata ruang" diketik. Website-nya muncul paling atas. Klik. | Enter, klik |
@@ -59,8 +59,7 @@ Serif putih, dua baris, di dinding gelap sebelah kanan tokoh.
 
 | Waktu | Teks |
 |---|---|
-| 0:40,5–0:42,8 | Reputasi bisnis Anda dinilai dari website. |
-| 0:42,9–0:45,1 | Website Anda sudah layak mewakili bisnis? |
+| 0:40,8–0:45,0 | Website yang baik membantu meyakinkan calon klien Anda. |
 | 0:45,2–0:46,9 | Logo Imajiner (putih, tanpa teks) |
 
 ## Catatan penyutradaraan

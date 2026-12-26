@@ -59,3 +59,24 @@
 - Review potongan 18: siap dikirim (0 Wajib, 0 Sebaiknya, 1 Boleh). Menunggu pemilik.
 
 - **Final.** Penulis menyetujui potongan 18 (26 Des 2026). Disalin ke `final/menarik-koma-720p.mp4`. Total 241 kredit.
+
+- **Potongan 19 (revisi setelah final).** Permintaan pemilik: pembuka dengan musik dan satu judul "menarik," di kiri bawah (teks POV dihapus), email dipendekkan jadi tiga baris tetapi tetap bergaya cold email, dan reaksi setelah membaca email penasaran positif tanpa senyum. Shot 1 jadi 4 detik, shot 6 jadi 2 detik, jadi shot 7 ke atas dan durasi total tidak berubah. Hanya shot 1-6 yang dirender ulang. 0 kredit.
+- Cek reviewer atas potongan 19: 1 Wajib (senyum di shot 6), 1 Sebaiknya (shot 3 kurang terbaca penasaran). Potongan 20: keduanya memakai klip 06; shot 3 diputar mundur supaya wajahnya makin cerah, shot 6 bagian yang netral. 0 kredit.
+- Cek reviewer atas potongan 20: siap dikirim (0 Wajib, 0 Sebaiknya, 1 Boleh dibiarkan: senyum sangat tipis di 8,25-8,62 dtk). Menunggu pemilik.
+
+- **Potongan 21.** Permintaan pemilik: pembuka tanpa teks sama sekali (judul "menarik," dihapus) dan email ditutup dengan "Jika Bapak tertarik, silakan membalas email ini ya. Terima kasih." Shot 1 jadi 3,5 detik, shot 2 jadi 3 detik. Hanya shot 1-2 yang dirender ulang. 0 kredit.
+- Cek reviewer atas potongan 21: siap. **Potongan 22: musik.** Pemilik: musik bisa lebih baik, "yang ngebeat asik". Dari 16 lagu Mixkit, dipasang "Groovy Jazz" (646, 110 BPM); pembanding "Summer Fun" (13, gitar akustik) lewat `LAGU=summer node edit/audio.mjs`. Musik kedua kini satu bagian utuh dari website terbuka sampai akor penutup di logo, tanpa sambungan. 0 kredit.
+- Cek reviewer atas potongan 22: versi A (Groovy Jazz) siap dikirim (0/0/1). Versi B (Summer Fun): 2 Sebaiknya (notifikasi agak tenggelam, ekor penutup terpotong tipis). Menunggu pemilik.
+
+- **Final (revisi).** Penulis memilih versi A, "Groovy Jazz" (26 Des 2026). Potongan 22 disalin ke `final/menarik-koma-720p.mp4`, menggantikan potongan 18. Total tetap 241 kredit.
+
+- **Potongan 23.** Permintaan pemilik: penutup cukup satu kalimat, "Website yang baik membantu meyakinkan calon klien Anda.", lalu logo. Musik "Groovy Jazz" dinilai terlalu jadul; diganti yang lebih modern dan catchy. 0 kredit.
+- **Potongan 24.** Dua musik modern: "House 02" (744, house minimalis; dipilih reviewer, siap dikirim 0/0/1, tetap utuh di speaker ponsel) dan "Baileys" (476, chill-pop; banyak hilang di bawah 200 Hz). Notifikasi dinaikkan sekitar 2 dB. Menunggu pemilik.
+- **Potongan 25.** Pemilik suka House 02 dan meminta dua lagu: House 02 sampai "menarik,"; sunyi; lagu positif selama website sampai kembali ke email; sunyi; House 02 lagi setelah "kapan bisa meeting?" selesai ditulis. Lagu kedua: "What About Action?" (474). Gambar sama dengan potongan 23. 0 kredit.
+- Cek reviewer atas potongan 25: siap dikirim (0 Wajib, 0 Sebaiknya, 2 Boleh dibiarkan). Menunggu pemilik.
+- Pemilik menolak lagu kedua potongan 25: tidak cocok, minta yang lebih sederhana dan lebih pelan. House 02 dan susunannya tetap.
+- **Potongan 26 (A/B/C).** Tiga calon lagu kedua, dipilih reviewer dari 24 lagu: A "The Boss" (479, 80 BPM), B "Majestic" (475, 85 BPM), C "Green Chair RnB" (485, 95 BPM). Mulai tepat saat website muncul (20,2 dtk), memudar menjelang kembali ke email. Buat dengan `LAGU2=a|b|c node edit/audio.mjs`. Gambar sama dengan potongan 23. 0 kredit.
+- Cek reviewer atas potongan 26: A dan C siap dikirim (0/0/1 masing-masing), B gugur (0/2/0: hentakan awal keras, akhir terasa terpotong, agak mellow). A dan C dikirim ke pemilik; rekomendasi A karena paling sederhana dan pelan.
+
+- **Final (revisi kedua).** Pemilik memilih versi C, "Green Chair RnB" (26 Des 2026). Potongan 26-C disalin ke `final/menarik-koma-720p.mp4`, menggantikan potongan 22. Total tetap 241 kredit.
+- Diunggah ke Google Drive pemilik, menggantikan versi lama dengan link yang sama, lalu dipindahkan ke `video-ads/menarik-koma/` (aturan pemilik: satu subfolder per project).

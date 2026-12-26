@@ -54,28 +54,10 @@
   },
   "overlays": [
     {
-      "kind": "pov",
-      "start": 0.3,
-      "end": 2.9,
-      "text": "POV: dapat cold email yang\npenawarannya pas banget.",
-      "x": 96,
-      "y": 918,
-      "align": "left"
-    },
-    {
       "kind": "closing",
-      "start": 40.5,
-      "end": 42.85,
-      "text": "Reputasi bisnis Anda\ndinilai dari website.",
-      "x": 950,
-      "y": 470,
-      "align": "left"
-    },
-    {
-      "kind": "closing",
-      "start": 42.85,
-      "end": 45.15,
-      "text": "Website Anda sudah layak\nmewakili bisnis?",
+      "start": 40.8,
+      "end": 45.0,
+      "text": "Website yang baik membantu\nmeyakinkan calon klien Anda.",
       "x": 950,
       "y": 470,
       "align": "left"
@@ -96,8 +78,8 @@
       "id": "01",
       "setup": "C",
       "start": 0,
-      "duration": 3,
-      "action": "Ia memegang mug sambil melihat buku catatan. Notifikasi masuk, matanya pindah ke layar, lalu kepalanya menyusul.",
+      "duration": 3.5,
+      "action": "Ia sedang bekerja di laptop, tenang, tanpa teks. Notifikasi masuk dan matanya pindah ke layar.",
       "why": "Memperkenalkan tokoh dan apa yang menarik perhatiannya",
       "camera": {
         "move": "locked"
@@ -112,8 +94,8 @@
     {
       "id": "02",
       "setup": "F",
-      "start": 3,
-      "duration": 2.5,
+      "start": 3.5,
+      "duration": 3.0,
       "action": "Email penawaran. Subjek dan dua baris pertama terbaca.",
       "why": "Penonton tahu penawarannya memang pas",
       "camera": {
@@ -129,10 +111,10 @@
     {
       "id": "03",
       "setup": "B",
-      "start": 5.5,
+      "start": 6.5,
       "duration": 2.2,
-      "action": "Alisnya naik, senyum kecil muncul, badannya maju sedikit.",
-      "why": "Keadaan 1: tertarik",
+      "action": "Alisnya naik, matanya membaca, mulutnya sedikit terbuka. Penasaran, tertarik, tanpa senyum.",
+      "why": "Keadaan 1: penasaran",
       "camera": {
         "move": "locked"
       },
@@ -146,7 +128,7 @@
     {
       "id": "04",
       "setup": "E",
-      "start": 7.7,
+      "start": 8.7,
       "duration": 1.5,
       "action": "Tangan pindah ke keyboard dan mengetik cepat.",
       "why": "Ia langsung mau membalas",
@@ -163,7 +145,7 @@
     {
       "id": "05",
       "setup": "F",
-      "start": 9.2,
+      "start": 10.2,
       "duration": 2.2,
       "action": "Kolom balasan: menarik, lalu kursor berkedip dua kali.",
       "why": "Kalimatnya berhenti di koma",
@@ -180,9 +162,9 @@
     {
       "id": "06",
       "setup": "B",
-      "start": 11.4,
-      "duration": 3.0,
-      "action": "Ditahan. Senyumnya turun pelan, matanya naik ke nama pengirim.",
+      "start": 12.4,
+      "duration": 2.0,
+      "action": "Ditahan. Wajahnya tenang, matanya berhenti di nama pengirim.",
       "why": "Keadaan 2: berhenti",
       "camera": {
         "move": "locked"

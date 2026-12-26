@@ -6,7 +6,7 @@
 - **Mulai:** 25 Des 2026
 - **Format:** 16:9, sekitar 47 detik, live-action, tanpa dialog
 - **Alur kerja:** [previz three.js ke Omni](../../resources/video/knowledge/11-alur-previz-ke-omni.md). Proyek ini sekaligus pilotnya.
-- **Status:** final, disetujui penulis 26 Des 2026: `final/menarik-koma-720p.mp4`. Total 241 kredit Flow. Musik berlisensi untuk iklan online, bukan TV atau radio (`edit/musik/LISENSI.md`).
+- **Status:** final (potongan 26-C), disetujui penulis 26 Des 2026: `final/menarik-koma-720p.mp4`. Total 241 kredit Flow. Musik "House 02" (awal dan akhir) dan "Green Chair RnB" (bagian website), berlisensi untuk iklan online, bukan TV atau radio (`edit/musik/LISENSI.md`).
 
 | Path | Isi |
 |---|---|

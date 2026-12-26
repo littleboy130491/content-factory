@@ -19,7 +19,7 @@ const PENUH = [0, 0, 1440]; // situs: jendela browser utuh, diam, sama di semua 
 const BAGIAN = { 13: 'layanan', 14: 'tentang', 16: 'klien', 18: 'proyek' };
 // st = keadaan layar pada detik t. kam = [x, y, lebar] dalam px layar 1440x900
 const SHOT = {
-  '02': { hal: 'email.html', dsf: 4, rana: .22, st: t => ({ kursor: [432, 226], tekan: pulse(t, e.openMail), belum: t < e.openMail + .03 }), kam: t => mix(mix([0, 0, 1440], [518, 178, 690], u(t, T('02', .2), T('02', .55))), [520, 179, 682], u(t, T('02', .5), T('02', 2.9))) },
+  '02': { hal: 'email.html', dsf: 4, rana: .22, st: t => ({ kursor: [432, 226], tekan: pulse(t, e.openMail), belum: t < e.openMail + .03 }), kam: t => mix(mix([0, 0, 1440], [518, 177, 586], u(t, T('02', .2), T('02', .55))), [520, 178, 578], u(t, T('02', .5), T('02', 2.9))) },
   '05': { hal: 'email.html', dsf: 4, clip: BALAS, kam: () => BALAS, st: t => { const d = t - tl.reply1.at(-1)[0], off = (d > .38 && d < .74) || (d > 1.1 && d < 1.46); return { teks: 'menarik,'.slice(0, tl.count(tl.reply1, t)), caret: !off }; } },
   '07': { hal: 'email.html', dsf: 6, clip: [540, 400, 440], st: () => ({ teks: 'menarik,', caret: true }), kam: t => mix([567, 418, 402], [569, 420, 393], (t - T('07')) / 1) },
   '09': {

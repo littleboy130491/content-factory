@@ -9,7 +9,8 @@ import cv2, numpy as np, json, subprocess, sys, pathlib
 M = pathlib.Path(__file__).resolve().parent.parent; W, H, FPS = 1280, 720, 24
 # detik awal yang diambil dari tiap klip
 IN = {'01':0,'03':30/24,'04':0,'06':0,'08':0,'10':32/24,'11':0,'12':1.0,'15':0,'17':1.0,'19':0,'21':0,'23':0}
-REGANG = {'03', '23'}  # klip lebih pendek dari slotnya: diregangkan merata, frame antara dibuat dengan optical flow
+KLIP = {'03': '06'}  # reaksi setelah email memakai klip 06: penasaran, tanpa senyum
+REGANG = {'23'}  # klip lebih pendek dari slotnya: diregangkan merata, frame antara dibuat dengan optical flow
 d = json.load(open(M/'previz/shots.json'))
 def baca(p):
     c = cv2.VideoCapture(str(p)); o = []
@@ -65,6 +66,9 @@ def dinding(fs):  # ratakan hanya kanal a/b; terang gelapnya tidak disentuh
         o.append(np.clip(cv2.cvtColor(T, cv2.COLOR_Lab2BGR)*255+.5, 0, 255).astype(np.uint8))
     return o
 TEMPO = {  # frame klip yang tampil di tiap langkah shot (klip 720p)
+    '01': [20*i/32 for i in range(32)]+[20+i for i in range(52)],  # bekerja tenang sedikit lebih lama, lalu notifikasi
+    '03': [52-26.5*(1-np.cos(np.pi*i/52))/2 for i in range(53)],  # klip 06 diputar mundur: membaca serius, berkedip, lalu alis naik dan wajah lebih cerah
+    '06': [47, 48, 49]+[50+21*i/44 for i in range(45)],  # bagian netral, tanpa senyum
     '04': [26+1.1*i for i in range(36)],  # mengetik dari samping
     '21': [47+1.0*i for i in range(24)],
     '19': [27+1.1*i for i in range(36)],  # tangan turun ke pangkuan, bersandar, senyum
@@ -134,8 +138,8 @@ for i, s in enumerate(d['shots']):
         fs = baca(M/f"edit/layar/shot-{s['id']}.mp4"); assert len(fs) == b-a, f"shot {s['id']}: {len(fs)} frame, seharusnya {b-a}"
         fs = [cv2.resize(f, (W, H), interpolation=cv2.INTER_AREA) for f in fs]
     else:
-        c = baca(M/f"klip-720/shot-{s['id']}.mp4"); j = round(IN[s['id']]*FPS); c = warna(c, s['id']); c = tempel(jendela(c)) if s['id'] == '11' else c
-        if s['id'] in ('06', '10', '17'): c = warna_b(c, j, b-a, .45 if s['id'] == '10' else 1)  # shot 10: penuh membuat wajah datar
+        kl = KLIP.get(s['id'], s['id']); c = baca(M/f"klip-720/shot-{kl}.mp4"); j = round(IN[s['id']]*FPS); c = warna(c, kl); c = tempel(jendela(c)) if s['id'] == '11' else c
+        if kl in ('06', '10', '17'): c = warna_b(c, 28 if kl == '06' else j, b-a, .45 if s['id'] == '10' else 1)  # shot 10: penuh membuat wajah datar
         if s['id'] == '10': c = cahaya_layar(c, j)
         if s['id'] in SAMA: c = [np.clip(f*np.array(SAMA[s['id']]), 0, 255).astype(np.uint8) for f in c]
         if s['id'] == '23': c = c
@@ -149,6 +153,6 @@ for i, s in enumerate(d['shots']):
             f = f+GR[(a+k) % 12]
             for o, im in OV:
                 if o['start'] <= t < o['end']:
-                    fd = .35 if o['kind'] == 'pov' else .22; al = ease((t-o['start'])/fd)*(1 if o['end'] >= d['duration'] else ease((o['end']-t)/fd)); m = im[..., 3:]/255*al; f = f*(1-al*GELAP) if o['kind'] == 'pov' else f; f = f*(1-m)+im[..., :3]*m
+                    fd = .35 if o['kind'] == 'pov' else .7 if o['kind'] == 'judul' else .22; al = ease((t-o['start'])/fd)*(1 if o['end'] >= d['duration'] else ease((o['end']-t)/fd)); m = im[..., 3:]/255*al; f = f*(1-al*GELAP*(.8 if o['kind'] == 'judul' else 1)) if o['kind'] in ('pov', 'judul') else f; f = f*(1-m)+im[..., :3]*m
         p.stdin.write(np.clip(f, 0, 255).astype(np.uint8).tobytes()); n += 1
 p.stdin.close(); p.wait(); print('frame', n, 'dari', total); assert BAG or n == total

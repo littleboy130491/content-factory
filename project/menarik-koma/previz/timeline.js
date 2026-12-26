@@ -21,7 +21,7 @@ export function makeTimeline(data) {
   const reply2b = type(REST.slice(REST_PRE), T('22', .05), .095);
   const work = type('oke siap dicatat', T('23', 3.7), .14);
   const ev = {
-    notif: T('01', .9), openMail: T('02', .17), mugDown: T('03', 1.0),
+    notif: T('01', 1.4), openMail: T('02', .17), mugDown: T('03', 1.0),
     newTab: T('08', .22), enter: T('09', 1.25), results: T('09', 1.4), clickResult: T('09', 2.25),
     siteLoads: T('10', .3), clickProject: T('18', .95), clickSend: T('22', 1.65), sent: T('22', 1.85),
     mugBack: T('23', 2.55),

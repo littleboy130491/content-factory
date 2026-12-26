@@ -19,20 +19,25 @@ const click = t => tempelkan(rec.klik.slice(Math.round(.185 * SR), Math.round(.5
 for (const [t, c] of ev.keys.filter(k => k[0] < T('23'))) key(t, (t >= T('08') && t < T('10') ? .62 : t >= T('23') ? .28 : t >= T('21') ? 1.0 : .85) * (.88 + rnd() * .24), c === ' ' ? 1 : 0);
 key(ev.enter, 1.1, 1);
 [ev.openMail, ev.clickResult, ev.clickProject, ev.clickSend].forEach(click);
-{ let e = 0; const n = Math.round(.5 * SR); for (let i = 0; i < n; i++) e += (rec.notif[i] || 0) ** 2; tempelkan(rec.notif, ev.notif - .02, .011 / Math.sqrt(e / n), .12); } // tingkat sama untuk semua kandidat
+{ let e = 0; const n = Math.round(.5 * SR); for (let i = 0; i < n; i++) e += (rec.notif[i] || 0) ** 2; tempelkan(rec.notif, ev.notif - .02, .0135 / Math.sqrt(e / n), .12); } // tingkat sama untuk semua kandidat
 const thud = (t, g) => { const n = noise(.3); put(t, .3, x => Math.sin(TAU * 170 * x) * Math.exp(-x * 40) * .8 + Math.sin(TAU * 2350 * x) * Math.exp(-x * 45) * .1 + n() * Math.exp(-x * 160) * .5, g, .3); };
 for (const t of ev.scrolls.filter(t => t !== T('12', 1.2) && t < T('15', .3))) { // shot 15: satu usapan saja
   const n = noise(.05); const d = t >= T('15') ? .5 : .26; put(t, d, x => n() * Math.sin(Math.PI * Math.min(1, x / d) ** .7) ** 1.5, .16, -.1); }
 { const n = noise(.2); put(ev.sent - .05, .45, x => n() * Math.sin(Math.PI * x / .45) ** 2 * .5 * (1 + x * 2), .16); put(ev.sent + .1, .7, x => Math.sin(TAU * 784 * x) * Math.exp(-x * 7) * Math.min(1, x * 200), .06); }
-// musik: "Lazy Afternoon" (edit/musik/LISENSI.md). Berhenti saat koma, kembali saat website terbuka, lalu jalan terus sampai akhir
-const lagu = new Float32Array(spawnSync('ffmpeg', ['-v', 'error', '-i', path.join(dir, 'musik/lazy-afternoon.mp3'), '-ac', '2', '-ar', String(SR), '-f', 'f32le', '-'], { maxBuffer: 1 << 28 }).stdout.buffer.slice(0));
-const musik = (t0, t1, src, g, masuk, keluar) => { for (let i = 0, a = Math.round(t0 * SR), n = Math.round((t1 - t0) * SR), b = Math.round(src * SR); i < n && a + i < N; i++) { const x = i / SR, v = g * Math.min(1, x / masuk) * Math.min(1, (n - i) / SR / keluar); L[a + i] += lagu[2 * (b + i)] * v; R[a + i] += lagu[2 * (b + i) + 1] * v; } };
-musik(.15, tl.reply1.at(-1)[0] + .1, 2.33, .17, .02, .12); // 2,3 detik pertama lagu kosong
-// satu putaran tanpa jeda sampai akhir: lagu mengulang persis tiap 45,00 dtk, jadi sambungan di 36,4 dtk jatuh pada nada yang sama
-musik(T('21') - 16.91, T('21') - .2, 36.03, .22, .02, .2); // ketukan pertama tepat sebelum website terlihat
-musik(T('21') - .4, N / SR, 97.54, .24, .2, .3); // akor penutup lagu (1:46,7) jatuh saat logo muncul
+// musik (edit/musik/LISENSI.md): dua lagu, dengan sunyi di antaranya
+//   awal sampai koma            House 02, berhenti di koma
+//   website terbuka sampai T20  lagu kedua, pilih lewat LAGU2=a|b|c; ketukan satu jatuh saat website muncul, lalu memudar menjelang T20
+//   kalimat selesai diketik     House 02 lagi, tiga birama sebelum akor penutup yang jatuh di logo
+const LOGO = tl.data.overlays.find(o => o.kind === 'brand').start;
+const muat = f => new Float32Array(spawnSync('ffmpeg', ['-v', 'error', '-i', path.join(dir, `musik/${f}.mp3`), '-ac', '2', '-ar', String(SR), '-f', 'f32le', '-'], { maxBuffer: 1 << 28 }).stdout.buffer.slice(0));
+const musik = (lagu, t0, t1, src, g, masuk, keluar) => { for (let i = 0, a = Math.round(t0 * SR), n = Math.round((t1 - t0) * SR), b = Math.round(src * SR); i < n && a + i < N; i++) { const x = i / SR, v = g * Math.min(1, x / masuk) * Math.min(1, (n - i) / SR / keluar); L[a + i] += lagu[2 * (b + i)] * v; R[a + i] += lagu[2 * (b + i) + 1] * v; } };
+const KEDUA = { a: ['the-boss', 23.98, .092, .6], b: ['majestic', 14.08, .112, .45], c: ['green-chair', 20.17, .086, .5] }[process.env.LAGU2 || 'c']; // berkas, mulai (dtk), tingkat, pudar (dtk)
+const house = muat('house-02'), AKOR = 101.87, BIRAMA = 4 * 60 / 122.95;
+musik(house, .12, tl.reply1.at(-1)[0] + .1, 15.42, .08, .02, .12);
+musik(muat(KEDUA[0]), T('20') - 15.62, T('20') + .03, KEDUA[1], KEDUA[2], .015, KEDUA[3]);
+{ const t = LOGO - 3 * BIRAMA - .02; if (t < tl.reply2b.at(-1)[0]) throw new Error('House masuk sebelum kalimat selesai'); musik(house, t, N / SR, AKOR - LOGO + t, .085, .02, .9); }
 const buf = Buffer.alloc(44 + N * 4); buf.write('RIFF', 0); buf.writeUInt32LE(36 + N * 4, 4); buf.write('WAVEfmt ', 8); buf.writeUInt32LE(16, 16); buf.writeUInt16LE(1, 20); buf.writeUInt16LE(2, 22); buf.writeUInt32LE(SR, 24); buf.writeUInt32LE(SR * 4, 28); buf.writeUInt16LE(4, 32); buf.writeUInt16LE(16, 34); buf.write('data', 36); buf.writeUInt32LE(N * 4, 40);
 for (let i = 0; i < N; i++) { buf.writeInt16LE(Math.round(Math.tanh(L[i] * 3) * 22500), 44 + i * 4); buf.writeInt16LE(Math.round(Math.tanh(R[i] * 3) * 22500), 46 + i * 4); }
 // kenyaringan media sosial (sekitar -16 LUFS); puncak klik dan ketikan ditahan limiter pada 192 kHz supaya tidak pecah setelah AAC
-const m = spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', '-', '-af', `aresample=192000,volume=${process.env.NAIK || 9}dB,alimiter=limit=.66:attack=2:release=60:level=0:latency=1,aresample=48000`, '-c:a', 'pcm_s16le', process.argv[2]], { input: buf, maxBuffer: 1 << 28 });
+const m = spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', '-', '-af', `aresample=192000,volume=${process.env.NAIK || 10.2}dB,alimiter=limit=.66:attack=2:release=60:level=0:latency=1,aresample=48000`, '-c:a', 'pcm_s16le', process.argv[2]], { input: buf, maxBuffer: 1 << 28 });
 if (m.status) throw new Error(String(m.stderr)); console.log('audio', (N / SR).toFixed(3), 'dtk');

@@ -9,7 +9,7 @@ function overlay(t, W, H) {
   for (const o of data.overlays) {
     const fi = .35, a = ease((t - o.start) / fi) * (o.end >= data.duration ? 1 : ease((o.end - t) / fi)); if (t < o.start || t >= o.end || a <= 0) continue;
     ctx.save(); ctx.scale(W / 1920, H / 1080); ctx.globalAlpha = a; ctx.textAlign = o.align || 'center'; ctx.fillStyle = '#fff'; ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 22; ctx.shadowOffsetY = 2 * W / 1920;
-    const y = { pov: 960, closing: 900, brand: 900 }[o.kind], px = { pov: 62, closing: 56, brand: 92 }[o.kind]; ctx.font = `400 ${px}px "Noto Serif", serif`; const rows = o.text.split('\n'), put = () => rows.forEach((s, i) => ctx.fillText(s, o.x ?? 960, (o.y ?? y) + i * px * 1.35)); put(); ctx.shadowBlur = 5; put(); ctx.restore();
+    const y = { pov: 960, judul: 960, closing: 900, brand: 900 }[o.kind], px = { pov: 62, judul: 124, closing: 56, brand: 92 }[o.kind]; ctx.font = `400 ${px}px "Noto Serif", serif`; const rows = o.text.split('\n'), put = () => rows.forEach((s, i) => ctx.fillText(s, o.x ?? 960, (o.y ?? y) + i * px * 1.35)); put(); ctx.shadowBlur = 5; put(); ctx.restore();
   }
 }
 // f = nomor frame. Waktu selalu f / fps, tidak pernah dari jam.
