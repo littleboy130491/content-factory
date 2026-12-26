@@ -16,6 +16,9 @@ threading.Thread(target=server.serve_forever,daemon=True).start()
 url=f'http://127.0.0.1:{server.server_port}'
 parser=argparse.ArgumentParser()
 parser.add_argument('--test',action='store_true')
+parser.add_argument('--start-frame',type=int,default=0)
+parser.add_argument('--end-frame',type=int,default=720)
+parser.add_argument('--output',default='animatic-v3-silent.mp4')
 parser.add_argument('--chromium',default=os.environ.get('CHROMIUM','/tmp/chromium'))
 args=parser.parse_args()
 with sync_playwright() as pw:
@@ -34,15 +37,15 @@ with sync_playwright() as pw:
     def frame(t,closing=True):
         return base64.b64decode(page.evaluate('([t,c])=>window.getFrame(t,c)',[t,closing]))
     if args.test:
-        for t in [0.7,3.6,5.5,7.3,9.2,10.8,12.6,13.9,14.9,15.9,17.3,19.3,20.3,21.3,22.30,23.35,25.9,28.9]:
-            (OUT/f'v2-test-{t:04.1f}.jpg').write_bytes(frame(t))
+        for t in [3.6,7.3,10.8,14.9,19.3,21.3,22.3,22.75,23.35]:
+            (OUT/f'v3-test-{t:05.2f}.jpg').write_bytes(frame(t))
         print('Test frames ready',flush=True)
     else:
-        proc=subprocess.Popen(['ffmpeg','-hide_banner','-loglevel','error','-y','-f','image2pipe','-vcodec','mjpeg','-r',str(FPS),'-i','-','-an','-c:v','libx264','-preset','fast','-crf','18','-pix_fmt','yuv420p','-movflags','+faststart',str(OUT/'animatic-v2-silent.mp4')],stdin=subprocess.PIPE)
-        for i in range(30*FPS):
+        proc=subprocess.Popen(['ffmpeg','-hide_banner','-loglevel','error','-y','-f','image2pipe','-vcodec','mjpeg','-r',str(FPS),'-i','-','-an','-c:v','libx264','-preset','fast','-crf','18','-pix_fmt','yuv420p','-movflags','+faststart',str(OUT/args.output)],stdin=subprocess.PIPE)
+        for i in range(args.start_frame,args.end_frame):
             data=frame(i/FPS)
             proc.stdin.write(data)
-            if i%120==0:print(f'Frame {i}/{30*FPS}',flush=True)
+            if i%120==0:print(f'Frame {i}/{args.end_frame}',flush=True)
         proc.stdin.close()
         if proc.wait():raise RuntimeError('ffmpeg failed')
         print('Render completed',flush=True)

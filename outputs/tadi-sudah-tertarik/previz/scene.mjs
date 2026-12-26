@@ -96,12 +96,51 @@ function pointer(x,y){ctx.save();ctx.translate(x,y);ctx.fillStyle='#111';ctx.str
 function browserChrome(mode){
  const search=mode==='search', web=mode==='web', second=search||web;
  rect(0,0,1280,720,'#f7f8fa');rect(0,0,1280,48,'#d9e0e9');
- round(12,6,320,44,10,second?'#e5eaf1':'#fff');text('✉   Email kantor',33,34,'22px Arial','#253447');
+ round(12,6,320,44,10,second?'#e5eaf1':'#fff');text('M    Gmail',33,34,'22px Arial','#253447');
  if(second){round(332,6,488,44,10,'#fff');text(search?'Google – Pencarian':'FurniSolusi – Your Trusted Partner',350,34,'20px Arial','#253447');text('×',782,34,'24px Arial','#253447')}
  text('+',second?840:354,34,'24px Arial','#53647b');
- rect(0,48,1280,42,'#fff');text('‹   ›   ↻',18,77,'24px Arial','#53647b');round(132,53,1120,32,10,'#eef1f5');text(web?'furnisolusi.example':search?'google.com/search':'mail.example/inbox',154,76,'18px Arial','#53647b');
+ rect(0,48,1280,42,'#fff');text('‹   ›   ↻',18,77,'24px Arial','#53647b');round(132,53,1120,32,10,'#eef1f5');text(web?'furnisolusi.example':search?'google.com/search':'mail.google.com/mail/u/0/#inbox',154,76,'18px Arial','#53647b');
 }
 function trash(x,y,color='#435366'){ctx.save();ctx.strokeStyle=color;ctx.lineWidth=3;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+25,y);ctx.moveTo(x+7,y);ctx.lineTo(x+7,y-5);ctx.lineTo(x+18,y-5);ctx.lineTo(x+18,y);ctx.moveTo(x+4,y+3);ctx.lineTo(x+6,y+25);ctx.lineTo(x+19,y+25);ctx.lineTo(x+21,y+3);ctx.moveTo(x+11,y+7);ctx.lineTo(x+11,y+20);ctx.moveTo(x+15,y+7);ctx.lineTo(x+15,y+20);ctx.stroke();ctx.restore()}
+function gmailLogo(x,y){
+ const X=v=>x+v,Y=v=>y+v;
+ ctx.save();ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=9;
+ for(const [col,pts] of [['#4285f4',[[0,32],[0,5]]],['#34a853',[[38,5],[38,32]]],['#ea4335',[[0,5],[19,19],[38,5]]],['#fbbc04',[[38,5],[38,14]]],['#c5221f',[[0,5],[0,14]]]]){
+  ctx.strokeStyle=col;ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(X(p[0]),Y(p[1])):ctx.moveTo(X(p[0]),Y(p[1])));ctx.stroke();
+ }ctx.restore();
+}
+function icon(kind,x,y,color='#444746',scale=1){
+ ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=2.4;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();
+ const line=(...ps)=>{ctx.moveTo(ps[0][0],ps[0][1]);for(let i=1;i<ps.length;i++)ctx.lineTo(ps[i][0],ps[i][1])};
+ if(kind==='menu'){line([1,5],[25,5]);line([1,13],[25,13]);line([1,21],[25,21])}
+ if(kind==='back'){line([18,3],[7,13],[18,23]);line([7,13],[28,13])}
+ if(kind==='inbox'){ctx.rect(3,5,24,19);line([3,15],[10,15],[13,20],[17,20],[20,15],[27,15])}
+ if(kind==='search'){ctx.arc(11,11,8,0,Math.PI*2);line([17,17],[26,26])}
+ if(kind==='archive'){ctx.rect(3,7,24,18);ctx.rect(2,3,26,5);line([15,11],[15,21]);line([10,16],[15,21],[20,16])}
+ if(kind==='spam'){line([8,1],[22,1],[29,8],[29,22],[22,29],[8,29],[1,22],[1,8],[8,1]);line([15,7],[15,17]);ctx.moveTo(15,22);ctx.arc(15,22,1.1,0,Math.PI*2)}
+ if(kind==='trash'){line([3,6],[27,6]);line([10,6],[10,2],[20,2],[20,6]);line([6,10],[8,27],[22,27],[24,10]);line([12,11],[12,22]);line([18,11],[18,22])}
+ if(kind==='mail'){ctx.rect(1,5,28,20);line([1,5],[15,15],[29,5])}
+ if(kind==='clock'){ctx.arc(15,15,12,0,Math.PI*2);line([15,6],[15,15],[21,18])}
+ if(kind==='star'){let p=[];for(let i=0;i<10;i++){let r=i%2?5.6:13;let v=i*Math.PI/5-Math.PI/2;p.push([15+r*Math.cos(v),15+r*Math.sin(v)])}p.push(p[0]);line(...p)}
+ if(kind==='send'){line([3,4],[29,15],[3,26],[7,15],[3,4]);line([7,15],[29,15])}
+ if(kind==='draft'){ctx.rect(5,3,19,24);line([9,9],[20,9]);line([9,14],[20,14]);line([9,19],[17,19])}
+ if(kind==='pencil'){line([4,20],[21,3],[27,9],[10,26],[3,27],[4,20]);line([17,7],[23,13])}
+ if(kind==='reply'){line([12,4],[3,13],[12,22]);line([3,13],[17,13],[24,19],[26,25])}
+ if(kind==='refresh'){ctx.arc(15,15,11,.2,Math.PI*1.85);line([25,4],[25,13],[17,13])}
+ if(kind==='apps'){for(let j=0;j<3;j++)for(let i=0;i<3;i++){ctx.moveTo(5+i*9+1.4,5+j*9);ctx.arc(5+i*9,5+j*9,1.4,0,Math.PI*2)}}
+ if(kind==='more'){for(let i=0;i<3;i++){ctx.moveTo(15+1.6,6+i*9);ctx.arc(15,6+i*9,1.5,0,Math.PI*2)}}
+ if(kind==='settings'){ctx.arc(15,15,9,0,Math.PI*2);ctx.moveTo(18,15);ctx.arc(15,15,3,0,Math.PI*2);for(let i=0;i<8;i++){let k=i*Math.PI/4;line([15+9*Math.cos(k),15+9*Math.sin(k)],[15+13*Math.cos(k),15+13*Math.sin(k)])}}
+ ctx.stroke();ctx.restore()
+}
+function gmailShell(mode,t){
+ const done=mode==='reported';rect(0,90,1280,630,'#f6f8fc');icon('menu',20,115,'#3c4043',.8);gmailLogo(66,109);text('Gmail',120,139,'32px Arial','#5f6368');
+ round(250,102,630,53,25,'#eaf1fb');icon('search',270,116,'#444746',.85);text('Telusuri email',310,137,'23px Arial','#5f6368');
+ icon('settings',1124,116,'#444746',.85);icon('apps',1170,116,'#444746',.85);ctx.fillStyle='#6090a0';ctx.beginPath();ctx.arc(1237,129,21,0,Math.PI*2);ctx.fill();text('P',1237,137,'bold 22px Arial','#fff','center');
+ round(15,169,158,61,17,'#c2e7ff');icon('pencil',35,186,'#001d35',.85);text('Tulis',78,207,'bold 24px Arial','#001d35');
+ let rows=[['inbox','Kotak Masuk',done?'':'1'],['star','Berbintang',''],['clock','Ditunda',''],['send','Terkirim',''],['draft','Draf',((mode==='reply'&&t>=10.5)||(mode==='emailback'&&t<22.05))?'1':''],['spam','Spam',''],['trash','Sampah','']];
+ rows.forEach(([kind,lab,count],i)=>{let y=247+i*47;if(i===0)round(5,y-8,226,41,18,'#d3e3fd');icon(kind,23,y+1,'#444746',.76);text(lab,62,y+21,i===0||count?'bold 21px Arial':'21px Arial','#202124');if(count)text(count,213,y+21,'bold 20px Arial','#202124','right')});
+ round(240,163,1029,548,24,'#fff');
+}
 function clickRing(x,y,t,start){let amt=cl((t-start)/.22);if(t>=start&&amt<1){ctx.save();ctx.strokeStyle='rgba(45,90,150,'+(.40*(1-amt))+')';ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y,8+23*amt,0,Math.PI*2);ctx.stroke();ctx.restore()}}
 function mail(mode,t){
  browserChrome(mode);
@@ -125,38 +164,46 @@ function mail(mode,t){
     pointer(mix(970,560,ramp(t,14.62,15.5)),mix(148,340,ramp(t,14.62,15.5)));clickRing(560,340,t,15.52);
    }
  } else {
- rect(0,90,225,630,'#eef2f8');text('Mail',24,137,'bold 31px Arial','#3c5370');round(18,159,190,60,12,'#dce9fc');text('+  Tulis email',37,198,'bold 23px Arial','#314963');round(10,246,205,47,7,'#d3e1f6');text(mode==='deleted'?'Kotak masuk':'Kotak masuk   1',27,278,'bold 21px Arial');text('Terkirim',29,330,'22px Arial','#6a7789');text('Draf'+((mode==='reply'&&t>=10.5)||(mode==='emailback'&&t<22.05)?'  1':''),29,380,'22px Arial','#6a7789');text('Sampah',29,428,'22px Arial','#6a7789');
- rect(225,90,1055,630,'#fff');rect(225,90,1055,67,'#f5f7f9');round(264,105,620,40,9,'#e6ebf2');text('Cari email',286,133,'21px Arial','#728098');
+ gmailShell(mode,t);
  if(mode==='email'||mode==='reply'||mode==='emailback'){
  const draft=mode==='reply'||(mode==='emailback'&&t<22.05);
- text('‹',268,194,'bold 30px Arial','#516a89');text('20 set workstation siap kirim',312,197,'bold 33px Arial','#22344c');
- trash(1180,173);text('Hapus',1147,223,'18px Arial','#435366');
- ballEmail();text('FurniSolusi',348,250,'bold 25px Arial');text('sales@furnisolusi.example  •  kepada saya',348,277,'17px Arial','#6d7c8c');
- text('Halo Pak, kami ada 20 set meja workstation',292,335,'26px Arial','#23364b');
- text('dan kursi ready stock.',292,371,'26px Arial','#23364b');
- text('Gratis pengiriman dan pemasangan untuk',292,419,'26px Arial','#23364b');text('pemesanan minggu ini.',292,453,'26px Arial','#23364b');
- text('Jika Bapak tertarik, silakan balas email ini.',292,499,'26px Arial','#23364b');
+ const toolbar=[['back',260],['archive',316],['spam',359],['trash',404],['mail',470],['clock',518],['more',574]];
+ toolbar.forEach(([kind,x])=>icon(kind,x,181,'#444746',.8));
+ text('1 dari 5',1229,202,'18px Arial','#5f6368','right');rect(240,219,1028,1,'#e6e9ef');
+ text('20 set workstation siap kirim',293,263,'32px Arial','#202124');round(797,236,112,28,6,'#e6eaf0');text('Kotak Masuk ×',853,256,'16px Arial','#444746','center');
+ ctx.fillStyle='#6d8ac0';ctx.beginPath();ctx.arc(284,310,26,0,Math.PI*2);ctx.fill();text('F',284,319,'bold 27px Arial','#fff','center');
+ text('FurniSolusi',324,305,'bold 24px Arial','#202124');text('<sales@furnisolusi.example>',477,305,'18px Arial','#5f6368');text('kepada saya  ▾',324,332,'18px Arial','#5f6368');text('10.12 (baru saja)',1229,306,'18px Arial','#5f6368','right');
+ text('Halo Pak, kami ada 20 set meja workstation',324,379,'27px Arial','#202124');
+ text('dan kursi ready stock.',324,415,'27px Arial','#202124');
+ text('Gratis pengiriman dan pemasangan untuk',324,454,'27px Arial','#202124');
+ text('pemesanan minggu ini.',324,490,'27px Arial','#202124');
+ text('Jika Bapak tertarik, silakan balas email ini.',324,525,'27px Arial','#202124');
  if(draft){
-   round(278,521,980,185,11,'#e2e7ee');round(282,525,972,177,9,'#fff');text('↩  FurniSolusi',305,561,'21px Arial','#637288');
-   const typed=mode==='emailback'?'Menarik,':'Menarik,'.slice(0,Math.floor(cl((t-9.62)/.84)*8.99));
-   text(typed+(mode==='reply'&&t<10.65&&Math.floor(t*5)%2?'|':''),305,614,'bold 33px Arial','#24344b');
-   round(301,641,120,47,10,'#2459a7');text('Kirim',361,672,'bold 23px Arial','#fff','center');trash(1194,655);text('Buang',1127,681,'18px Arial','#435366');
+   round(316,541,928,156,16,'#dbe0e8');round(318,543,924,152,15,'#fff');icon('reply',337,553,'#444746',.75);text('FurniSolusi',374,574,'20px Arial','#444746');
+   let typed=mode==='emailback'?'Menarik,':'Menarik,'.slice(0,Math.floor(cl((t-9.62)/.84)*8.99));
+   text(typed+(mode==='reply'&&t<10.65&&Math.floor(t*5)%2?'|':''),337,618,'32px Arial','#202124');
+   round(337,642,135,45,22,'#0b57d0');text('Kirim',405,672,'bold 23px Arial','#fff','center');text('▾',451,671,'17px Arial','#fff','center');icon('trash',1192,651,'#444746',.84);
  }else{
-   round(290,530,162,54,10,'#e5edf8');text('↩  Balas',370,564,'bold 24px Arial','#244d80','center');
+   round(324,552,175,54,26,'#cbd0d7');round(326,554,171,50,24,'#fff');icon('reply',349,566,'#444746',.8);text('Balas',402,586,'bold 23px Arial','#444746');
  }
- if(mode==='email'){pointer(mix(1050,344,ramp(t,8.2,9.43)),mix(370,550,ramp(t,8.2,9.43)));clickRing(344,550,t,9.38)}
- if(mode==='reply'){pointer(t<10.55?335:mix(335,354,ramp(t,11.15,12.0)),t<10.55?600:mix(600,26,ramp(t,11.15,12.0)))}
+ if(mode==='email'){pointer(mix(1050,367,ramp(t,8.2,9.43)),mix(370,578,ramp(t,8.2,9.43)));clickRing(367,578,t,9.38)}
+ if(mode==='reply'){pointer(t<10.52?338:mix(338,354,ramp(t,11.15,12.0)),t<10.52?609:mix(609,26,ramp(t,11.15,12.0)))}
  if(mode==='emailback'){
-   if(t<22.05){pointer(mix(1015,1205,ramp(t,21.46,21.92)),mix(552,672,ramp(t,21.46,21.92)));clickRing(1205,672,t,21.92)}
-   else{pointer(mix(1205,1192,ramp(t,22.15,22.83)),mix(672,191,ramp(t,22.15,22.83)));clickRing(1192,191,t,22.82)}
+   if(t<22.05){pointer(mix(1015,1205,ramp(t,21.46,21.92)),mix(552,664,ramp(t,21.46,21.92)));clickRing(1205,664,t,21.92)}
+   else{
+     const mx=mix(1205,372,ramp(t,22.13,22.63)),my=mix(664,193,ramp(t,22.13,22.63));
+     if(t>=22.6){round(344,166,52,48,24,'#e4e8ed');icon('spam',359,181,'#444746',.8);round(315,220,171,37,6,'#424242');text('Laporkan spam',400,245,'19px Arial','#fff','center')}
+     pointer(mx,my);clickRing(372,193,t,22.82);
+   }
  }
- }else {
- text('Kotak masuk',270,196,'bold 30px Arial','#263644');
+ }else{
+ icon('refresh',324,178,'#444746',.78);round(262,181,22,22,3,'#9ba2aa');round(264,183,18,18,2,'#fff');text('1–'+(mode==='reported'?'4 dari 4':'5 dari 5'),1225,202,'18px Arial','#5f6368','right');
+ text('▱  Utama',270,250,'bold 23px Arial','#0b57d0');text('◇  Promosi',598,250,'22px Arial','#444746');text('♧  Sosial',925,250,'22px Arial','#444746');rect(259,262,303,4,'#0b57d0');
  let names=['FurniSolusi','Tim Operasional','Admin Kantor','Tim Purchasing','Rapat Mingguan'],subjects=['20 set workstation siap kirim','Agenda Senin','Kelengkapan dokumen','Rekap pengadaan bulan ini','Undangan rapat minggu depan'];
- if(mode==='deleted'){names=names.slice(1);subjects=subjects.slice(1)}
- for(let i=0;i<names.length;i++){const y=216+i*74;const isNew=i===0&&mode!=='deleted';rect(252,y,1015,69,isNew?'#e9f1ff':'#f5f7fb');rect(252,y+69,1015,1,'#d3dae3');text(isNew?'●':'○',272,y+43,'21px Arial',isNew?'#315e9c':'#8d98a7');text(names[i],306,y+42,isNew?'bold 24px Arial':'21px Arial');text(subjects[i],535,y+42,isNew?'bold 24px Arial':'21px Arial');text(isNew?'Baru saja':'Kemarin',1240,y+42,'18px Arial','#6a7686','right')}
- if(mode==='deleted'){round(253,640,658,64,8,'#343b47');text('Percakapan dipindahkan ke Sampah.',278,680,'bold 24px Arial','#fff');text('Urungkan',804,680,'bold 23px Arial','#a5c8fb','center');pointer(1192,192)}
- else pointer(mix(1090,743,ramp(t,3.7,4.7)),mix(500,255,ramp(t,3.7,4.7)));
+ if(mode==='reported'){names=names.slice(1);subjects=subjects.slice(1)}
+ for(let i=0;i<names.length;i++){const y=271+i*64,isNew=i===0&&mode!=='reported';rect(246,y,1017,63,isNew?'#fff':'#f2f6fc');rect(246,y+63,1017,1,'#dfe4ed');round(266,y+20,20,20,3,'#9298a1');round(268,y+22,16,16,2,isNew?'#fff':'#f2f6fc');icon('star',307,y+18,'#7e868f',.70);text(names[i],353,y+40,isNew?'bold 22px Arial':'21px Arial','#202124');text(subjects[i],582,y+40,isNew?'bold 22px Arial':'21px Arial','#202124');text(isNew?'10.12':'Kemarin',1236,y+40,isNew?'bold 18px Arial':'18px Arial','#5f6368','right')}
+ if(mode==='reported'){round(249,641,666,60,6,'#323232');text('Percakapan ditandai sebagai spam.',269,678,'bold 23px Arial','#fff');text('Urungkan',811,678,'bold 21px Arial','#a8c7fa','center');pointer(372,193)}
+ else pointer(mix(1090,743,ramp(t,3.7,4.7)),mix(510,302,ramp(t,3.7,4.7)));
  }
  }
  texture.needsUpdate=true;
@@ -188,7 +235,7 @@ function update(t){
  if(reach>0)lW.lerp(book.position.clone().add(V(-.085,-.015,.014)),reach);
  const lE=V(-.24+.22*reach,.91+.06*reach,bodyZ-.08-.10*reach);poseArm(left,shL,lE,lW,-1);
  const rHold=V(bookX,.868,bookZ+.016),rDesk=V(.27,.812,.32);let place=ramp(t,4.8,5.35)*(1-ramp(t,24.1,25.0));const rW=interp(rHold,rDesk,place);if(t>24.4&&t<25.4)rW.y+=.08*Math.sin(Math.PI*cl((t-24.4)/1));const rE=V(.33,.93,bodyZ-.04);poseArm(right,shR,rE,rW,1);
- const mode=t<6?'inbox':t<9.42?'email':t<13.2?'reply':t<15.7?'search':t<21.1?'web':t<22.96?'emailback':'deleted';
+ const mode=t<6?'inbox':t<9.42?'email':t<13.2?'reply':t<15.7?'search':t<21.1?'web':t<22.96?'emailback':'reported';
  mail(mode,t);
 }
 function brows(interest,dis){browL.position.y=.047+.012*interest-.007*dis;browR.position.y=.047+.012*interest-.007*dis;browL.rotation.z=.13*dis;browR.rotation.z=-.13*dis}

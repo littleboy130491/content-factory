@@ -7,6 +7,6 @@
   {"id":6,"start":13.2,"end":15.7,"lens":47,"setup":"F","action":"Buka tab Google, ketik FurniSolusi, klik hasil pencarian."},
   {"id":7,"start":15.7,"end":19.6,"lens":47,"setup":"F","action":"Website FurniSolusi existing: hero generik, tentang, visi-misi dan foto produk tanpa nama/harga."},
   {"id":8,"start":19.6,"end":21.1,"lens":39,"setup":"D","action":"Over-shoulder: kehilangan minat, tutup tab pencarian/website."},
-  {"id":9,"start":21.1,"end":23.8,"lens":47,"setup":"F","action":"Kembali ke draft Menarik, buang draft, hapus email asli; inbox menunjukkan pesan telah dipindahkan ke Sampah."},
+  {"id":9,"start":21.1,"end":23.8,"lens":47,"setup":"F","action":"Kembali ke draft Menarik, buang draft, klik Laporkan spam; pesan hilang dari inbox dan snackbar menegaskan dilaporkan spam."},
   {"id":10,"start":23.8,"end":30,"lens":40,"setup":"A","action":"Kembali medium shot awal: bersandar dan kembali memutar buku. Closing di atas adegan."}
 ]
