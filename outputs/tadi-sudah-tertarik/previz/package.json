@@ -1,0 +1,17 @@
+{
+  "name": "furnisolusi-previz",
+  "version": "1.0.0",
+  "description": "Deterministic 24 fps Three.js animatic for Tadi Sudah Tertarik",
+  "scripts": {
+    "render": "python render.py",
+    "test": "python render.py --test"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "private": true
+}

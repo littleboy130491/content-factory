@@ -1,0 +1,6 @@
+node_modules/
+render/
+assets/furnisolusi-screen.png
+__pycache__/
+*.mp4
+*.wav
