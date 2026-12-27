@@ -1,0 +1,7 @@
+# lokal saja: musik dan bunyi berlisensi (sumber di LISENSI.md), hasil render, kandidat yang tidak dipakai, dan frame pemeriksaan
+edit/musik/*.mp3
+edit/bunyi/*.mp3
+edit/audio.wav
+refs/kandidat/
+review/frame-*/
+visual-bible.pdf

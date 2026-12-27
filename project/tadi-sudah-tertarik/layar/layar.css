@@ -1,0 +1,16 @@
+@font-face{font-family:Inter;src:url(fon/inter-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:block}
+*{box-sizing:border-box;margin:0}html,body{width:1440px;height:900px;overflow:hidden}body{font:400 13px/18px Inter,sans-serif;color:#24272b;background:#fff;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;user-select:none}
+ul{list-style:none;padding:0}button{font:inherit;color:inherit;background:none;border:0;padding:0}a{color:inherit;text-decoration:none}
+.i{width:18px;height:18px;flex:none;display:block}[data-i]{display:inline-flex;align-items:center;justify-content:center}
+/* jendela browser */
+.tabs{height:40px;background:#d9dde2;display:flex;align-items:flex-end;padding-left:86px;position:relative}
+.tabs>u{position:absolute;top:14px;width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 .5px rgb(0 0 0/.18)}
+.tab{height:33px;width:232px;display:flex;align-items:center;gap:9px;padding:0 10px 1px 13px;font-size:12px;color:#454a50;position:relative}.tab span{flex:1;overflow:hidden;white-space:nowrap;-webkit-mask:linear-gradient(90deg,#000 86%,transparent)}.tab img,.tab .fv{width:16px;height:16px;flex:none}.tab .i{width:13px;height:13px}
+.tab.on{background:#f7f8f9;border-radius:9px 9px 0 0;color:#202327}.tab.on:before,.tab.on:after{content:'';position:absolute;bottom:0;width:9px;height:9px;background:radial-gradient(circle at 0 0,transparent 8.6px,#f7f8f9 9px)}.tab.on:before{left:-9px}.tab.on:after{right:-9px;transform:scaleX(-1)}
+.tab:not(.on)+.tab:not(.on){border-left:1px solid #b4bac1}.tabs .plus{width:28px;height:28px;margin:0 0 3px 8px}.tabs .plus .i{width:16px;height:16px}
+.alamat{height:44px;background:#f7f8f9;border-bottom:1px solid #dfe2e6;display:flex;align-items:center;gap:4px;padding:0 10px;color:#4b5057}.alamat>b{width:32px;height:32px}.alamat .mati{color:#b7bcc2}
+.url{flex:1;height:31px;border-radius:16px;background:#e9ecef;display:flex;align-items:center;gap:9px;padding:0 12px;font-size:13.5px;color:#23262a;margin:0 6px}.url .i{width:14px;height:14px;color:#5b6168}.url span{flex:1}.url em{font-style:normal;color:#6b7178}
+.alamat .org{width:25px;height:25px;border-radius:50%;background:#4a7f86;color:#fff;font-size:12px;font-weight:600;display:grid;place-items:center;margin:0 5px}
+.isi{position:absolute;inset:84px 0 0}
+#kursor{position:absolute;left:0;top:0;width:24px;height:24px;z-index:99;display:none;filter:drop-shadow(0 1px 1px rgb(0 0 0/.35))}#kursor svg{position:absolute;left:-3px;top:-2px;width:24px;height:24px}#kursor .tg{display:none;left:-9px;top:-2px}#kursor.tangan .tg{display:block}#kursor.tangan .pn{display:none}
+.caret{display:inline-block;width:1.4px;height:1.28em;background:#111;vertical-align:-.27em;margin:0 -1.4px 0 .5px}

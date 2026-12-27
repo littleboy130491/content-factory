@@ -1,0 +1,51 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><title>cariapa</title><link rel="stylesheet" href="layar.css">
+<style>
+.isi{font-family:'Liberation Sans',Arial,sans-serif;font-size:14px;color:#33373c;background:#fff}
+.wm{font:700 30px/1 Inter;letter-spacing:-.06em;color:#c2502e}.wm i{font-style:normal;color:#24272b}
+.sat{position:absolute;right:22px;top:18px;display:flex;align-items:center;gap:22px;font:400 13px Inter;color:#4b5057}.sat .org{width:31px;height:31px;border-radius:50%;background:#4a7f86;color:#fff;font:600 13px/31px Inter;text-align:center}
+#awal .wm{position:absolute;left:0;right:0;top:138px;text-align:center;font-size:74px}
+.kotak{position:absolute;left:420px;top:246px;width:600px;border:1px solid #d3d8dd;border-radius:24px;background:#fff;box-shadow:0 2px 9px rgb(40 50 60/.16)}
+.br{height:48px;display:flex;align-items:center;gap:13px;padding:0 17px;color:#5b6168}.br .q{flex:1;font-size:18px;color:#17191c;white-space:pre}.br hr{width:1px;height:22px;border:0;background:#d9dde2}.br .caret{height:21px;vertical-align:-4px;margin:0}
+.srn{border-top:1px solid #e6e9ec;margin:0 17px;padding:7px 0 14px}.srn li{height:33px;display:flex;align-items:center;gap:14px;justify-content:flex-start;font-size:16px;color:#17191c;margin:0 -17px;padding:0 17px}.srn li .i{color:#7a8087}.srn b{font-weight:700}
+.tb{display:flex;justify-content:center;gap:11px;padding:4px 0 18px}.tb span{height:35px;padding:0 17px;line-height:35px;background:#f1f3f5;border-radius:6px;font-size:14px}
+.kaki{position:absolute;inset:auto 0 0;height:46px;background:#f1f3f5;border-top:1px solid #dfe3e7;display:flex;gap:26px;align-items:center;padding:0 28px;font-size:13.5px;color:#5b6168}.kaki .r{margin-left:auto}
+/* hasil */
+#hasil .wm{position:absolute;left:34px;top:27px;font-size:27px}
+#hasil .kotak{left:174px;top:18px;width:610px;box-shadow:0 1px 5px rgb(40 50 60/.18)}#hasil .br{height:44px}#hasil .br .q{font-size:16.5px}
+.flt{position:absolute;left:174px;top:76px;right:0;height:40px;display:flex;gap:25px;font:500 13.5px/38px Inter;color:#5b6168}.flt b{font-weight:600;color:#17191c;border-bottom:3px solid #c2502e;height:40px}.flt span{display:flex;align-items:center;gap:4px}.flt .i{width:13px;height:13px}.flt .al{margin-left:62px}.gr{position:absolute;left:0;right:0;top:115px;border-top:1px solid #e6e9ec}
+.kol{position:absolute;left:174px;top:128px;width:586px}.jml{font-size:13px;color:#6b7178;margin-bottom:15px}
+.h{margin-bottom:25px;line-height:21px}.h .sit{display:flex;align-items:center;gap:11px;margin-bottom:5px}.h .fvw{width:29px;height:29px;border-radius:50%;background:#f1f3f5;border:1px solid #e0e4e8;display:grid;place-items:center;font:700 12px Inter;color:#fff}.fvw .fv{width:18px;height:18px}.h .sit b{display:block;font:400 14px/18px 'Liberation Sans';color:#24272b}.h .sit span{display:flex;align-items:center;gap:9px;font-size:12.5px;line-height:16px;color:#5b6168}.h .sit .i{width:13px;height:13px}
+.h h3{font:400 21px/28px 'Liberation Sans',Arial;color:#1f45a8}.h h3.g{text-decoration:underline;text-underline-offset:2px}.h p{color:#4b5057}.h p em{font-style:normal;color:#6b7178}
+#h1 h3{font-size:24px;line-height:31px}
+.sl{display:grid;grid-template-columns:1fr 1fr;gap:9px 28px;margin:13px 0 0 0}.sl div{font-size:13px;line-height:18px;color:#5b6168}.sl a{display:block;font-size:17px;line-height:23px;color:#1f45a8}
+.tny{border:solid #dfe3e7;border-width:1px 0;margin-bottom:24px}.tny h4{font:400 20px/46px 'Liberation Sans'}.tny li{border-top:1px solid #e6e9ec;height:42px;display:flex;justify-content:space-between;flex-direction:row-reverse;font-size:15px}
+.pn{position:absolute;left:806px;top:134px;width:368px;border:1px solid #d9dee3;border-radius:11px;overflow:hidden}.ft{display:grid;grid-template-columns:1.32fr 1fr;height:140px;gap:2px}.ft img,.ft svg{width:100%;height:140px;object-fit:cover;display:block}
+.pi{padding:14px 17px 16px}.pi h2{font:400 24px/30px 'Liberation Sans'}.pi .rt{margin:3px 0 1px;display:flex;align-items:center;gap:5px;color:#5b6168}.pi .rt u{text-decoration:none;color:#d08a1c;letter-spacing:1px;font-size:15px}.pi .rt a{color:#1f45a8}.pi .jn{color:#5b6168}
+.tm{display:flex;gap:6px;margin:13px 0 14px}.tm span{height:32px;padding:0 10px 0 9px;border:1px solid #cfd5db;border-radius:16px;gap:6px;font-size:13px;color:#1f45a8}.tm .i{width:14px;height:14px}
+.pi dl{border-top:1px solid #e6e9ec;padding-top:11px}.pi dl div{margin-bottom:8px;line-height:20px}.pi dt{display:inline;font-weight:700;color:#24272b}.pi dd{display:inline;margin:0}.pi dd a{color:#1f45a8}.pi dd em{font-style:normal;color:#2a7a4c}
+#muat{position:absolute;left:0;top:-2px;height:2px;background:#c2502e}
+[hidden]{display:none!important}
+</style>
+<div id="jendela"></div>
+<div class="isi"><div id="muat"></div>
+<div id="awal"><div class="sat"><span>Gambar</span><span>Peta</span><b data-i="grid-3x3"></b><i class="org" style="font-style:normal">P</i></div><div class="wm">cari<i>apa</i></div>
+<div class="kotak"><div class="br"><b data-i="search"></b><div class="q"><span id="q"></span><i class="caret" id="caret"></i></div><b data-i="x"></b><hr><b data-i="mic"></b><b data-i="camera"></b></div><ul class="srn" id="srn"></ul><div class="tb"><span>Telusuri</span><span>Langsung ke hasil teratas</span></div></div>
+<div class="kaki"><span>Indonesia</span><span>Tentang</span><span>Untuk bisnis</span><span class="r">Privasi</span><span>Ketentuan</span><span>Setelan</span></div></div>
+<div id="hasil" hidden><div class="sat"><b data-i="settings"></b><b data-i="grid-3x3"></b><i class="org" style="font-style:normal">P</i></div><div class="wm">cari<i>apa</i></div>
+<div class="kotak"><div class="br"><div class="q">furnisolusi</div><b data-i="x"></b><hr><b data-i="mic"></b><b data-i="camera"></b><b data-i="search" style="color:#c2502e"></b></div></div>
+<div class="flt"><b>Semua</b><span>Gambar</span><span>Maps</span><span>Berita</span><span>Video</span><span>Belanja</span><span>Lainnya<i data-i="chevron-down"></i></span><span class="al">Alat</span></div><div class="gr"></div>
+<div class="kol"><div class="jml">Sekitar 3.120 hasil (0,29 detik)</div>
+<div class="h" id="h1"><div class="sit"><div class="fvw" id="ikn"></div><div><b>FurniSolusi</b><span>https://furnisolusi.example<i data-i="ellipsis-vertical"></i></span></div></div><h3 id="jdl"><span>PT FurniSolusi Mitra Sejahtera – Your Trusted Partner</span></h3><p>Selamat Datang di Website Resmi PT FurniSolusi Mitra Sejahtera. Perusahaan nasional yang bergerak di bidang penyediaan solusi terintegrasi.</p></div>
+<div class="h"><div class="sit"><div class="fvw" style="background:#33658a">dk</div><div><b>Direktori Kantor</b><span>https://direktorikantor.example › jakarta › furnitur<i data-i="ellipsis-vertical"></i></span></div></div><h3>FurniSolusi, supplier furnitur kantor di Jakarta</h3><p>Meja kerja, kursi, dan kabinet arsip. Lihat alamat, jam buka, dan nomor telepon.</p></div>
+<div class="tny"><h4>Pertanyaan lain</h4><ul><li data-i="chevron-down">Berapa ukuran meja workstation per orang?</li><li data-i="chevron-down">Berapa lama pemasangan meja kantor?</li><li data-i="chevron-down">Lebih baik beli atau sewa furnitur kantor?</li></ul></div>
+<div class="h"><div class="sit"><div class="fvw" style="background:#a4553a">rk</div><div><b>Ruang Kerja Kita</b><span>https://ruangkerjakita.example › panduan › meja-kerja<i data-i="ellipsis-vertical"></i></span></div></div><h3>Memilih meja workstation untuk 20 orang</h3><p><em>9 Sep 2026 — </em>Mulai dari denah, lalu hitung jalur kabel dan jarak antar kursi.</p></div></div></div></div>
+<script src="jendela.js"></script>
+<script>
+const $=q=>document.querySelector(q),rap={judul:'Denah lantai 5 – Rev 2',ikon:JAM},surat={judul:'20 set workstation siap kirim - Gmail',ikon:SURAT},SARAN=['furnisolusi','furnitur kantor','furnitur kantor bekas','furnitur kayu jati','furnitur custom','furnish artinya'];
+$('#ikn').innerHTML=LOGO;let tahap;
+// atur({tahap:'awal'|'hasil', teks, caret, muat, kursor, hover, tekan})
+function atur(s){if(tahap!==s.tahap){tahap=s.tahap;const h=tahap==='hasil';$('#awal').hidden=h;$('#hasil').hidden=!h;jendela({tabs:[rap,surat,{judul:h?'furnisolusi – cariapa':'cariapa',ikon:KACA,on:1}],url:h?'cariapa.id<em>/cari?q=furnisolusi</em>':'cariapa.id',mundur:h});if(window.IKON)gambarIkon($('#jendela'))}
+  if(!(tahap==='hasil')){$('#q').textContent=s.teks;$('#caret').style.visibility=s.caret?'visible':'hidden';$('#srn').innerHTML=SARAN.filter(x=>x.startsWith(s.teks)).map(x=>`<li data-i="search"><span>${s.teks}<b>${x.slice(s.teks.length)}</b></span></li>`).join('');if(window.IKON)gambarIkon($('#srn'))}
+  $('#muat').style.width=(s.muat||0)*100+'%';$('#jdl').className=s.hover?'g':'';kursor(s.kursor,s.hover,s.tekan)}
+const hs=location.search.includes('hasil');atur({tahap:hs?'hasil':'awal',teks:'furni',caret:1});
+</script><script src="ikon.js"></script></html>

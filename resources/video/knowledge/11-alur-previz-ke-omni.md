@@ -185,6 +185,19 @@ Dari `project/menarik-koma`: 47 detik, 13 shot live-action, 241 kredit (21 uji, 
 - **Ganti hanya shot yang berubah**, dan reviewer yang sama memeriksa hanya bagian itu.
 - Jatah gambar Flow bisa habis walau biayanya 0 kredit. Buat semua frame pembuka sebelum hari render.
 
+## Pelajaran produksi kedua
+
+Dari `project/tadi-sudah-tertarik`: 30 detik, 270 kredit. Hampir semua revisi berasal dari satu aksi fisik, buku yang berputar di ujung jari.
+
+- **Aksi fisik yang sulit: cari rekaman sungguhan dulu.** Ukur kecepatan, kemiringan, dan goyangnya, lalu beri Omni klip acuan 3 detik (mode Ingredients) bersama gambar pembuka. Buku 3D buatan kode dan prompt saja gagal berkali-kali. Pakai hanya klip berlisensi bebas pakai.
+- **Tulis urutan gayanya.** Siapa memegang, siapa mendorong, kapan dilepas, dan apa yang meneruskan. Benda diam tidak bisa seimbang di satu jari.
+- **Periksa arah putar di semua adegan.** Frame akhir yang diambil dari klip lain bisa membalik arah di tengah klip. Putaran yang stabil boleh dimainkan mundur supaya searah, tetapi jatuhnya harus ikut searah dengan putaran itu.
+- **Omni mengabaikan arah putar di prompt.** Kalau arahnya salah, cerminkan gambar awal dan akhir secara mendatar, buat klipnya, lalu cerminkan balik hasilnya. Tulisan dan wajah kembali normal setelah dibalik.
+- **Wajah selalu dicocokkan ke kartu tokoh,** bukan ke keyframe lain. Periksa awal, tengah, dan akhir klip.
+- **Properti juga perlu dicek berdampingan:** model, warna, tebal, dan posisi jatuhnya harus sama di adegan berikutnya.
+- **Menyambung dua klip:** coba semua titik potong terhadap frame berikut yang asli, kunci latar yang diam ke satu sumber, dan ganti hanya benda yang perlu diganti.
+- **Suara:** AAC 192k sempat menimbulkan bunyi klik. Pakai 320k dan periksa puncaknya di berkas mp4.
+
 ## Pilot sebelum produksi pertama
 
 Satu ruangan, satu tokoh, tiga shot, 360p:
